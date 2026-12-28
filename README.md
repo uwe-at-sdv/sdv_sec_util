@@ -48,7 +48,21 @@ angeben. Mit `dir_fd=...` beginnt die Prüfung bei einem einzelnen Kind eines
 vom Aufrufer bereits als vertrauenswürdig etablierten Verzeichnisses. Der
 Aufrufer behält seinen Ankerdeskriptor. Für neue Handles die Öffnungsfunktion
 verwenden. Relative Zugriffe im geöffneten Verzeichnis erlauben einzelne Namen.
-Alle Operationen am Handle müssen vor seinem Schließen abgeschlossen sein.
+Mit `directory.open_directory(name, policy)` erhält jedes Kind eine eigene
+Besitzprüfung und einen eigenen Deskriptor. Für einen Client unter der UID und
+primären GID des Zielbenutzers kann der Abstieg so aussehen:
+
+```python
+import os
+from sdv.sec.util.files import DirectoryPolicy, open_directory_checked
+
+user = DirectoryPolicy(os.getuid(), os.getgid())
+with open_directory_checked("/home/uwe", user) as home:
+    with home.open_directory(".ssh", user) as ssh:
+        ...  # z. B. write_atomic(ssh, ...)
+```
+
+Hier gilt für `/` und `/home` die Standard-Policy (UID/GID 0).
 
 ```python
 from sdv.sec.util.files import open_directory_checked, write_atomic

@@ -64,6 +64,8 @@ def test_relative_access_is_one_component(directory, name):
     with pytest.raises(ValueError):
         directory.open_checked(name)
     with pytest.raises(ValueError):
+        directory.open_directory(name, DIR)
+    with pytest.raises(ValueError):
         files.write_atomic(directory, name, b"")
 
 
@@ -161,3 +163,25 @@ def test_absolute_toml_and_parent_checks(tmp_path, monkeypatch):
     conf.chmod(0o770)
     with pytest.raises(FilePolicyError):
         files.open_checked("/conf/server.toml", FILE, directory_policy=DIR)
+
+
+def test_open_directory_uses_held_parent_and_independent_child(directory, tmp_path):
+    parent = tmp_path / "conf"
+    (parent / ".ssh").mkdir(mode=0o700)
+    original = tmp_path / "original"
+    parent.rename(original)
+    parent.mkdir()
+    with directory.open_directory(".ssh", DIR) as ssh:
+        directory.close()
+        files.write_atomic(ssh, "certificate", b"data")
+    assert (original / ".ssh/certificate").read_bytes() == b"data"
+
+
+def test_open_directory_checks_child_policy_and_rejects_symlink(directory, tmp_path):
+    child = tmp_path / "conf/.ssh"
+    child.mkdir(mode=0o700)
+    with pytest.raises(FilePolicyError):
+        directory.open_directory(".ssh", files.DirectoryPolicy(-1, DIR.owner_gid))
+    (child.parent / "alias").symlink_to(child)
+    with pytest.raises(OSError):
+        directory.open_directory("alias", DIR)
