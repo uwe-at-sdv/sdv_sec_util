@@ -107,3 +107,78 @@ def test_registry_restriction(signing_key, restriction):
 	registry.write_text(f"alice {restriction} " + key.with_suffix(".pub").read_text())
 	sig = sign_data(b"message", key, "test", execution_policy=policy)
 	assert not verify_data(b"message", sig, "alice", registry, "test", execution_policy=policy)
+
+
+@pytest.mark.parametrize("outcome", ["sign", "cancel", "timeout"])
+def test_terminal_signing(tmp_path, signing_key, outcome):
+	import os
+	import select
+	import signal
+	import termios
+
+	policy, key, registry = signing_key
+	subprocess.run([policy.ssh_keygen, "-p", "-P", "", "-N", "test passphrase", "-f", key],
+		check=True, capture_output=True)
+	pidfile = tmp_path / "pid"
+	wrapper = make_helper(tmp_path, f"""import os, sys
+from pathlib import Path
+assert 'SSH_AUTH_SOCK' not in os.environ
+assert os.environ['SSH_ASKPASS_REQUIRE'] == 'never'
+Path({str(pidfile)!r}).write_text(str(os.getpid()))
+os.execv({policy.ssh_keygen!r}, [{policy.ssh_keygen!r}, *sys.argv[1:]])
+""")
+	program = """
+import asyncio, fcntl, signal, sys, termios
+from sdv.sec.util.sshsig import ExecutionPolicy, sign_data_async
+fcntl.ioctl(0, termios.TIOCSCTTY, 0)
+async def main():
+    key, tool, outcome = sys.argv[1:]
+    policy = ExecutionPolicy(tool, 2 if outcome == "timeout" else 10,
+                             allow_interaction=True, terminal_only=True)
+    task = asyncio.create_task(sign_data_async(b"message", key, "test", execution_policy=policy))
+    asyncio.get_running_loop().add_signal_handler(signal.SIGUSR1, task.cancel)
+    try:
+        signature = await task
+    except asyncio.CancelledError:
+        assert outcome == "cancel"
+    except TimeoutError:
+        assert outcome == "timeout"
+    else:
+        assert outcome == "sign"
+        sys.stdout.buffer.write(signature)
+asyncio.run(main())
+"""
+	master, slave = os.openpty()
+	try:
+		with subprocess.Popen([sys.executable, "-c", program, key, wrapper, outcome],
+				stdin=slave, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
+				env=dict(os.environ, SSH_AUTH_SOCK="/configured-agent", SSH_ASKPASS_REQUIRE="force")
+				) as client:
+			try:
+				prompt = b""
+				deadline = time.monotonic() + 8
+				while b"passphrase" not in prompt:
+					if not select.select([master], [], [], max(0, deadline - time.monotonic()))[0]:
+						assert client.poll() is None, client.stderr.read()
+						pytest.fail(f"No passphrase prompt: {prompt!r}")
+					prompt += os.read(master, 4096)
+				if outcome == "sign":
+					os.write(master, b"test passphrase\n")
+				elif outcome == "cancel":
+					client.send_signal(signal.SIGUSR1)
+				try:
+					stdout, stderr = client.communicate(timeout=6)
+				except subprocess.TimeoutExpired as e:
+					pytest.fail(str(e.stderr))
+				assert client.returncode == 0, stderr
+				if outcome == "sign":
+					assert verify_data(b"message", stdout, "alice", registry, "test", execution_policy=policy)
+				with pytest.raises(ProcessLookupError):
+					os.kill(int(pidfile.read_text()), 0)
+				assert termios.tcgetattr(slave)[3] & termios.ECHO
+			finally:
+				if client.poll() is None:
+					client.kill()
+	finally:
+		os.close(master)
+		os.close(slave)
