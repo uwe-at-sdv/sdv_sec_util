@@ -1,9 +1,23 @@
-"""Persistenter Replay-Schutz. SQLite ist der einzige massgebliche Speicher.
+#Persistenter Replay-Schutz. SQLite ist der einzige massgebliche Speicher.
+#
+#Die Datei gehoert zum Sicherheitszustand des Dienstes, nicht zu wegwerfbaren
+#Temporaerdateien. Ein Loeschen oder Rueckspielen einer alten Kopie verliert
+#bereits registrierte Nonces. Nur auf einem lokalen, zuverlaessigen Dateisystem
+#betreiben; SQLite benoetigt funktionierende Dateisperren und fsync.
 
-Die Datei gehoert zum Sicherheitszustand des Dienstes, nicht zu wegwerfbaren
-Temporaerdateien. Ein Loeschen oder Rueckspielen einer alten Kopie verliert
-bereits registrierte Nonces. Nur auf einem lokalen, zuverlaessigen Dateisystem
-betreiben; SQLite benoetigt funktionierende Dateisperren und fsync.
+r"""
+Preamble:
+	profile:
+		module
+	normative_sections:
+		Contract
+Contract:
+	general:
+		Services that share a replay history |must| use the same persistent SQLite database.
+		The operator |must| keep the database on a local filesystem with reliable locking and\
+		durable synchronization.
+		The operator |must| preserve the current database across restarts. Deleting it or\
+		restoring an older copy can allow previously accepted requests to be accepted again.
 """
 
 import os
@@ -19,8 +33,62 @@ from .exceptions import NonceStoreFullError
 
 
 class NonceStore:
+	r"""
+	Preamble:
+		profile:
+			class
+		normative_sections:
+			Contract
+	Contract:
+		general:
+			Concurrent reservations against the same database |must| accept a given nonce at\
+			most once while its entry is retained.
+			Entering the context manager |must| return this store. Leaving the context |must|\
+			close its connection.
+		constructor:
+			Opening an existing store |must| preserve its reservations and its lower timestamp\
+			bound.
+	"""
+
 	def __init__(self, path: str | Path, max_clock_skew_sec: int = 30, max_entries: int = 100000,
 				 *, request_delay_sec: int = 0) -> None:
+		r"""
+		Preamble:
+			profile:
+				method
+			normative_sections:
+				Contract, Parameters, Returns, Raises
+		Contract:
+			general:
+				The constructor |must| create missing parent directories and initialize a new\
+				database in format version 1. It |must| request file mode 0600 for a new database.
+				When the file already exists, the constructor |must| check the format version,\
+				SQLite integrity, lower timestamp bound and access to the nonce records. It\
+				|must_not| reinitialize an invalid database.
+		Parameters:
+			path:
+				Absolute database path. An existing target |must| be a regular file and |must_not|
+				be a symbolic link.
+			max_clock_skew_sec:
+				Clock tolerance in seconds, in either direction. The value |must| have type
+				|type|`int` and be nonnegative.
+			max_entries:
+				Maximum number of retained entries at which a new reservation is refused. The value
+				|must| have type |type|`int` and be positive.
+			request_delay_sec:
+				Additional allowance in seconds for older requests. The value |must| have type
+				|type|`int` and be nonnegative.
+		Returns:
+			|None|.
+		Raises:
+			ValueError:
+				Invalid configuration, relative path, unsuitable existing file, unsupported format,\
+				failed integrity check or missing state row.
+			OSError:
+				The filesystem operation to prepare the path or file failed.
+			sqlite3.Error:
+				SQLite could not open, initialize or validate the database.
+		"""
 # Validieren
 		if type(max_clock_skew_sec) is not int or max_clock_skew_sec < 0:
 			raise ValueError("max_clock_skew_sec must be a nonnegative integer")
@@ -93,13 +161,50 @@ class NonceStore:
 				raise
 
 	def is_timestamp_valid(self, req_timestamp: int) -> bool:
-		"""Billiger Vorabcheck; die verbindliche Pruefung folgt in der Transaktion."""
+		"""Check the current clock window. The transaction makes the final decision."""
 		return self._within_window(req_timestamp, time.time())
 
 	def _within_window(self, timestamp: int, now: float) -> bool:
 		return now - self.max_request_age_sec <= timestamp <= now + self.max_clock_skew_sec
 
 	def check_and_store(self, nonce: bytes, req_timestamp: int) -> bool:
+		r"""
+		Preamble:
+			profile:
+				method
+			normative_sections:
+				Contract, Parameters, Returns, Raises
+		Contract:
+			general:
+				The store |must| read the current time after acquiring the database write lock. It\
+				|must| accept timestamps only within the inclusive interval from now minus the\
+				clock tolerance and delay allowance to now plus the clock tolerance.
+				For a timestamp within this interval, the store |must| take the greater of the\
+				persisted lower bound and the lower endpoint as its cutoff. It |must| reject\
+				timestamps below the cutoff and retain reservations whose timestamps equal or\
+				exceed it.
+				The store |must| commit the cutoff, removal of older entries and any new\
+				reservation in one transaction. A clock rollback, restart or larger time allowance\
+				|must_not| lower the persisted cutoff.
+				The store |must| check for a retained nonce before enforcing capacity. It\
+				|must_not| evict a retained reservation to make room.
+		Parameters:
+			nonce:
+				Byte sequence identifying the request. Equality is by byte content across all
+				retained entries.
+			req_timestamp:
+				Request timestamp in seconds since the Unix epoch.
+		Returns:
+			|True| only after a new reservation commits successfully. |False| if the timestamp is
+			outside the permitted bounds or the nonce is already retained.
+		Raises:
+			NonceStoreFullError:
+				A new, otherwise admissible reservation would exceed capacity after expired entries\
+				are removed.
+			sqlite3.Error:
+				The database operation failed, including failure to acquire the lock or commit the\
+				reservation.
+		"""
 		with self._transaction() as db:
 # Erst NACH Erhalt der Sperre die Zeit lesen: Sperrwartezeit mitzaehlen.
 			now = time.time()
@@ -135,7 +240,23 @@ class NonceStore:
 		self.close()
 
 	def close(self) -> None:
-		"""Nach Beendigung aller Benutzer der Verbindung aufrufen; mehrfach erlaubt."""
+		r"""
+		Preamble:
+			profile:
+				method
+			normative_sections:
+				Contract, Parameters, Returns, Raises
+		Contract:
+			general:
+				The caller |must| finish all operations that use the connection before closing the\
+				store.
+				Closing the store |must| release its connection and preserve committed replay\
+				state. Repeated calls |must| have no further effect.
+		Parameters:
+		Returns:
+			|None|.
+		Raises:
+		"""
 		with self._lock:
 			if not self._closed:
 				self._db.close()
