@@ -248,10 +248,11 @@ class NonceStore:
 				Contract, Parameters, Returns, Raises
 		Contract:
 			general:
-				The caller |must| finish all operations that use the connection before closing the\
-				store.
 				Closing the store |must| release its connection and preserve committed replay\
 				state. Repeated calls |must| have no further effect.
+			requires:
+				The caller |must| finish all operations that use the connection before closing the\
+				store.
 		Parameters:
 		Returns:
 			|None|.
