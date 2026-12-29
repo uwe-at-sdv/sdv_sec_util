@@ -3,8 +3,7 @@ name: Publish to PyPI
 on:
   push:
     branches: [main]
-  release:
-    types: [published]
+    tags: ["v*"]
 
 permissions: {}
 
@@ -31,7 +30,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name == 'release'
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     environment:
