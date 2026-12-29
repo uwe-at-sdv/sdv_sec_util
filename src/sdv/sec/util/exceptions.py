@@ -12,3 +12,7 @@ class FilePolicyError(BaseError):
 
 class FilePublishedError(BaseError):
     """Publication succeeded, but cleanup or directory synchronization failed."""
+
+
+class SshSigError(BaseError):
+	"""OpenSSH failed to sign or could not establish a verification result."""
