@@ -1,0 +1,165 @@
+Reference
+"""""""""
+
+Nonce-Cache
+===========
+
+.. wtrl_autodoc_module:: sdv.sec.util.nonce
+
+.. wtrl_autodoc_class:: sdv.sec.util.nonce.NonceStore
+
+``NonceStore.__init__``
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.nonce.NonceStore.__init__
+
+.. rubric:: Examples
+
+* :ref:`section_reject_a_replay_after_reopening_the_store`
+
+``NonceStore.is_timestamp_valid``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.nonce.NonceStore.is_timestamp_valid
+
+.. rubric:: Examples
+
+* :ref:`section_reject_a_replay_after_reopening_the_store`
+
+``NonceStore.check_and_store``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.nonce.NonceStore.check_and_store
+
+.. rubric:: Examples
+
+* :ref:`section_reject_a_replay_after_reopening_the_store`
+
+``NonceStore.close``
+~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.nonce.NonceStore.close
+
+.. rubric:: Examples
+
+* :ref:`section_reject_a_replay_after_reopening_the_store`
+
+
+
+Secure Filehandling
+===================
+
+.. wtrl_autodoc_module:: sdv.sec.util.files
+
+.. wtrl_autodoc_class:: sdv.sec.util.files.DirectoryPolicy
+
+.. rubric:: Examples
+
+* :ref:`section_write_checked`
+* :ref:`section_adopt_directory`
+
+.. wtrl_autodoc_class:: sdv.sec.util.files.FilePolicy
+
+.. rubric:: Examples
+
+* :ref:`section_write_checked`
+
+.. wtrl_autodoc_class:: sdv.sec.util.files.CheckedDirectory
+
+``CheckedDirectory.__init__``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.files.CheckedDirectory.__init__
+
+.. rubric:: Examples
+
+* :ref:`section_adopt_directory`
+
+``CheckedDirectory.close``
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.files.CheckedDirectory.close
+
+.. rubric:: Examples
+
+* :ref:`section_adopt_directory`
+* :ref:`section_write_checked`
+
+``CheckedDirectory.__enter__``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.files.CheckedDirectory.__enter__
+
+.. rubric:: Examples
+
+* :ref:`section_adopt_directory`
+* :ref:`section_write_checked`
+
+``CheckedDirectory.__exit__``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.files.CheckedDirectory.__exit__
+
+.. rubric:: Examples
+
+* :ref:`section_adopt_directory`
+* :ref:`section_write_checked`
+
+``CheckedDirectory.open_directory``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.files.CheckedDirectory.open_directory
+
+.. rubric:: Examples
+
+* :ref:`section_adopt_directory`
+
+``CheckedDirectory.open_checked``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.files.CheckedDirectory.open_checked
+
+.. rubric:: Examples
+
+* :ref:`section_read_a_checked_system_file`
+* :ref:`section_write_checked`
+
+``files.open_directory_checked``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_function:: sdv.sec.util.files.open_directory_checked
+
+.. rubric:: Examples
+
+* :ref:`section_write_checked`
+
+``files.open_checked``
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_function:: sdv.sec.util.files.open_checked
+
+.. rubric:: Examples
+
+* :ref:`section_read_a_checked_system_file`
+
+``files.write_atomic``
+~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_function:: sdv.sec.util.files.write_atomic
+
+.. rubric:: Examples
+
+* :ref:`section_write_checked`
+
+SSH-signatures
+==============
+
+.. wtrl_autodoc_module:: sdv.sec.util.sshsig
+
+.. wtrl_autodoc_class:: sdv.sec.util.sshsig.ExecutionPolicy
+
+.. wtrl_autodoc_function:: sdv.sec.util.sshsig.sign_data
+
+.. wtrl_autodoc_function:: sdv.sec.util.sshsig.sign_data_async
+
+.. wtrl_autodoc_function:: sdv.sec.util.sshsig.verify_data

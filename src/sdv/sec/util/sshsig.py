@@ -3,7 +3,11 @@ Preamble:
 	profile:
 		module
 	normative_sections:
-		Contract
+		Contract, Public_classes, Public_functions
+Public_classes:
+	ExecutionPolicy
+Public_functions:
+	sign_data, sign_data_async, verify_data
 Contract:
 	general:
 		The module |must| use the configured OpenSSH executable for detached signatures.
@@ -59,8 +63,8 @@ class ExecutionPolicy:
 			for prompts and disable Askpass and agent access. Defaults to |False|.
 	"""
 
-	ssh_keygen: str | Path
-	timeout_sec: float
+	ssh_keygen: str | Path = ""
+	timeout_sec: float = 10.0
 	allow_interaction: bool = False
 	terminal_only: bool = False
 

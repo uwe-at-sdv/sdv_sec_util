@@ -10,7 +10,7 @@ Preamble:
 	profile:
 		module
 	normative_sections:
-		Contract
+		Contract, Public_classes
 Contract:
 	general:
 		Services that share a replay history |must| use the same persistent SQLite database.
@@ -18,6 +18,8 @@ Contract:
 		durable synchronization.
 		The operator |must| preserve the current database across restarts. Deleting it or\
 		restoring an older copy can allow previously accepted requests to be accepted again.
+Public_classes:
+	NonceStore
 """
 
 import os
@@ -38,7 +40,7 @@ class NonceStore:
 		profile:
 			class
 		normative_sections:
-			Contract
+			Contract, Public_methods
 	Contract:
 		general:
 			Concurrent reservations against the same database |must| accept a given nonce at\
@@ -48,6 +50,8 @@ class NonceStore:
 		constructor:
 			Opening an existing store |must| preserve its reservations and its lower timestamp\
 			bound.
+	Public_methods:
+		__init__, is_timestamp_valid, check_and_store, close
 	"""
 
 	def __init__(self, path: str | Path, max_clock_skew_sec: int = 30, max_entries: int = 100000,
@@ -161,7 +165,26 @@ class NonceStore:
 				raise
 
 	def is_timestamp_valid(self, req_timestamp: int) -> bool:
-		"""Check the current clock window. The transaction makes the final decision."""
+		r"""
+		Preamble:
+			profile:
+				method
+			normative_sections:
+				Contract, Parameters, Returns, Raises
+		Contract:
+			general:
+				This is an inexpensive precheck. check_and_store |must| perform the authoritative
+				check after acquiring the database transaction lock.
+		Parameters:
+			req_timestamp:
+				Request timestamp in seconds since the Unix epoch.
+		Returns:
+			|True| when the timestamp is within the current clock window. This result alone does
+			not establish that the request is acceptable.
+		Raises:
+			ValueError:
+				The store is closed.
+		"""
 		return self._within_window(req_timestamp, time.time())
 
 	def _within_window(self, timestamp: int, now: float) -> bool:

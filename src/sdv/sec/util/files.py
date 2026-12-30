@@ -3,7 +3,7 @@ Preamble:
 	profile:
 		module
 	normative_sections:
-		Contract
+		Contract, Public_classes, Public_functions
 Contract:
 	general:
 		Checked opens |must| validate ownership and permission bits on the opened\
@@ -15,6 +15,10 @@ Contract:
 		Atomic publication requires a local Linux filesystem with working file and directory\
 		synchronization. Publication without replacement also requires hard links. Other\
 		writers |must| leave temporary entries in the destination directory alone.
+Public_classes:
+	DirectoryPolicy, FilePolicy, CheckedDirectory
+Public_functions:
+	open_directory_checked, open_checked, write_atomic
 """
 
 import os
@@ -122,7 +126,7 @@ class CheckedDirectory:
 		profile:
 			class
 		normative_sections:
-			Contract
+			Contract, Public_methods
 	Contract:
 		general:
 			Child lookups and publication |must| use the held directory descriptor even if the\
@@ -134,6 +138,8 @@ class CheckedDirectory:
 			The constructor takes ownership of an already trusted descriptor. Callers requiring\
 			policy validation |must| obtain their handle through open_directory_checked or\
 			open_directory.
+	Public_methods:
+		__init__, close, __enter__, __exit__, open_directory, open_checked
 	"""
 
 	def __init__(self, fd: int) -> None:
