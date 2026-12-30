@@ -1,0 +1,43 @@
+name: Publish documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and documentation tools
+        run: python -m pip install . Sphinx==9.1.1 sphinxcontrib-waterloo-docstrings==0.8.4 sdv-doc-waterloo==0.26.1
+      - name: Build HTML
+        run: make -C doc html SPHINXOPTS=-W
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: doc/build/html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

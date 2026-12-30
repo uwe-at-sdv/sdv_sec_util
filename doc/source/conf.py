@@ -6,6 +6,8 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
+from pathlib import Path
+
 project = 'sdv-sec-util'
 copyright = '2026, Uwe'
 author = 'Uwe'
@@ -35,7 +37,7 @@ html_css_files = [
         ]
 
 wtrl_basedirs = [
-        "/server/devel/sdv/privat/uwe/source/sdv_sec_util/package/src",
+        str(Path(__file__).resolve().parents[2] / "src"),
         ]
 
 html_favicon = "_static/favicon.ico"
