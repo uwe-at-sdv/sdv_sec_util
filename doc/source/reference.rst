@@ -158,8 +158,34 @@ SSH-signatures
 
 .. wtrl_autodoc_class:: sdv.sec.util.sshsig.ExecutionPolicy
 
+.. rubric:: Examples
+
+* :ref:`section_sign_and_verify`
+* :ref:`section_sign_async`
+
+``sshsig.sign_data``
+~~~~~~~~~~~~~~~~~~~~
+
 .. wtrl_autodoc_function:: sdv.sec.util.sshsig.sign_data
+
+.. rubric:: Examples
+
+* :ref:`section_sign_and_verify`
+
+``sshsig.sign_data_async``
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_function:: sdv.sec.util.sshsig.sign_data_async
 
+.. rubric:: Examples
+
+* :ref:`section_sign_async`
+
+``sshsig.verify_data``
+~~~~~~~~~~~~~~~~~~~~~~
+
 .. wtrl_autodoc_function:: sdv.sec.util.sshsig.verify_data
+
+.. rubric:: Examples
+
+* :ref:`section_sign_and_verify`
