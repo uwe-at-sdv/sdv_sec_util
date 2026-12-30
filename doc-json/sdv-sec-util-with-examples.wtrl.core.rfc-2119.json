@@ -1,0 +1,1716 @@
+{
+    "$schema": "https://sci-d-vis.com/schema/wtrl-json-0.3.0.schema.json",
+    "$id": "urn:waterlint:wtrl-json:0.26.1:core:rfc-2119:b5facd9c7f5e2e2c009216c6d4d07d22172b7af1a2d4f0615f5f698f8282112b",
+    "__WTRL_VERSION__": {
+        "waterloo": "0.26.1",
+        "schema": "0.3.0"
+    },
+    "__WTRL_META__": {
+        "generated_at": "2026-12-30T17:27:29+01:00",
+        "generator": "waterlint",
+        "scope": "core",
+        "flavour": "rfc-2119"
+    },
+    "__WTRL_ROLES__": {
+        "attr": "Attribute name",
+        "cmd": "Shell or CLI command",
+        "class": "Class name",
+        "dfn": "Definition of a term",
+        "file": "File or path",
+        "func": "Function or callable",
+        "key": "Key on the keyboard",
+        "label": "Section/Subsection label",
+        "lit": "Literal text or code",
+        "mod": "Module name",
+        "norm": "Normativity keyword used as metadata",
+        "op": "Operator symbol",
+        "opt": "Command-line option or flag",
+        "pkg": "Package name",
+        "url": "URL",
+        "tag": "Tag or marker",
+        "term": "Domain-specific term",
+        "type": "Type name or annotation",
+        "value": "Concrete value",
+        "var": "Variable name",
+        "var_type": "Variable and type, like 'var:type'"
+    },
+    "__WTRL_SCOPES__": {
+        "public": {
+            "value": 10,
+            "description": ""
+        },
+        "extension": {
+            "value": 20,
+            "description": ""
+        },
+        "core": {
+            "value": 30,
+            "description": ""
+        }
+    },
+    "__WTRL_TOC_MODULES__": {
+        "sdv.sec.util.nonce": "/__WTRL_OBJECTS__/sdv.sec.util.nonce",
+        "sdv.sec.util.files": "/__WTRL_OBJECTS__/sdv.sec.util.files",
+        "sdv.sec.util.sshsig": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig"
+    },
+    "__WTRL_TOC_CLASSES__": {
+        "sdv.sec.util.nonce.NonceStore": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore",
+        "sdv.sec.util.files.DirectoryPolicy": "/__WTRL_OBJECTS__/sdv.sec.util.files.DirectoryPolicy",
+        "sdv.sec.util.files.FilePolicy": "/__WTRL_OBJECTS__/sdv.sec.util.files.FilePolicy",
+        "sdv.sec.util.files.CheckedDirectory": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory",
+        "sdv.sec.util.sshsig.ExecutionPolicy": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy"
+    },
+    "__WTRL_TOC_CALLABLES__": {
+        "sdv.sec.util.nonce.NonceStore.__init__": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore.__init__",
+        "sdv.sec.util.nonce.NonceStore.is_timestamp_valid": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore.is_timestamp_valid",
+        "sdv.sec.util.nonce.NonceStore.check_and_store": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore.check_and_store",
+        "sdv.sec.util.nonce.NonceStore.close": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore.close",
+        "sdv.sec.util.files.CheckedDirectory.__init__": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory.__init__",
+        "sdv.sec.util.files.CheckedDirectory.close": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory.close",
+        "sdv.sec.util.files.CheckedDirectory.__enter__": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory.__enter__",
+        "sdv.sec.util.files.CheckedDirectory.__exit__": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory.__exit__",
+        "sdv.sec.util.files.CheckedDirectory.open_directory": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory.open_directory",
+        "sdv.sec.util.files.CheckedDirectory.open_checked": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory.open_checked",
+        "sdv.sec.util.files.open_directory_checked": "/__WTRL_OBJECTS__/sdv.sec.util.files.open_directory_checked",
+        "sdv.sec.util.files.open_checked": "/__WTRL_OBJECTS__/sdv.sec.util.files.open_checked",
+        "sdv.sec.util.files.write_atomic": "/__WTRL_OBJECTS__/sdv.sec.util.files.write_atomic",
+        "sdv.sec.util.sshsig.sign_data": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.sign_data",
+        "sdv.sec.util.sshsig.sign_data_async": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.sign_data_async",
+        "sdv.sec.util.sshsig.verify_data": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.verify_data"
+    },
+    "__WTRL_TOC_TYPES__": {},
+    "__WTRL_TOC_VARIABLES__": {
+        "sdv.sec.util.files.DirectoryPolicy.owner_uid": "/__WTRL_OBJECTS__/sdv.sec.util.files.DirectoryPolicy.owner_uid",
+        "sdv.sec.util.files.DirectoryPolicy.owner_gid": "/__WTRL_OBJECTS__/sdv.sec.util.files.DirectoryPolicy.owner_gid",
+        "sdv.sec.util.files.FilePolicy.owner_uid": "/__WTRL_OBJECTS__/sdv.sec.util.files.FilePolicy.owner_uid",
+        "sdv.sec.util.files.FilePolicy.owner_gid": "/__WTRL_OBJECTS__/sdv.sec.util.files.FilePolicy.owner_gid",
+        "sdv.sec.util.files.FilePolicy.allow_group_read": "/__WTRL_OBJECTS__/sdv.sec.util.files.FilePolicy.allow_group_read",
+        "sdv.sec.util.files.FilePolicy.allow_other_read": "/__WTRL_OBJECTS__/sdv.sec.util.files.FilePolicy.allow_other_read",
+        "sdv.sec.util.sshsig.ExecutionPolicy.ssh_keygen": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.ssh_keygen",
+        "sdv.sec.util.sshsig.ExecutionPolicy.timeout_sec": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.timeout_sec",
+        "sdv.sec.util.sshsig.ExecutionPolicy.allow_interaction": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.allow_interaction",
+        "sdv.sec.util.sshsig.ExecutionPolicy.terminal_only": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.terminal_only"
+    },
+    "__WTRL_TOC_CONSTANTS__": {},
+    "__WTRL_OBJECTS__": {
+        "sdv.sec.util.nonce": {
+            "doc": {
+                "Preamble": {
+                    "profile": "module",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_classes"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Services that share a replay history MUST use the same persistent SQLite database.",
+                        "The operator MUST keep the database on a local filesystem with reliable locking and durable synchronization.",
+                        "The operator MUST preserve the current database across restarts. Deleting it or restoring an older copy can allow previously accepted requests to be accepted again."
+                    ]
+                },
+                "Public_classes": [
+                    "NonceStore"
+                ]
+            }
+        },
+        "sdv.sec.util.nonce.NonceStore": {
+            "signature": {
+                "text": "NonceStore.__init__(self, path: str | pathlib.Path, max_clock_skew_sec: int = 30, max_entries: int = 100000, *, request_delay_sec: int = 0) -> None",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "max_clock_skew_sec",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": "30"
+                    },
+                    {
+                        "name": "max_entries",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": "100000"
+                    },
+                    {
+                        "name": "request_delay_sec",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "int",
+                        "default": "0"
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "class",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_methods"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Concurrent reservations against the same database MUST accept a given nonce at most once while its entry is retained.",
+                        "Entering the context manager MUST return this store. Leaving the context MUST close its connection."
+                    ],
+                    "constructor": [
+                        "Opening an existing store MUST preserve its reservations and its lower timestamp bound."
+                    ]
+                },
+                "Public_methods": [
+                    "__init__",
+                    "is_timestamp_valid",
+                    "check_and_store",
+                    "close"
+                ]
+            }
+        },
+        "sdv.sec.util.nonce.NonceStore.__init__": {
+            "signature": {
+                "text": "NonceStore.__init__(self, path: str | pathlib.Path, max_clock_skew_sec: int = 30, max_entries: int = 100000, *, request_delay_sec: int = 0) -> None",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "max_clock_skew_sec",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": "30"
+                    },
+                    {
+                        "name": "max_entries",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": "100000"
+                    },
+                    {
+                        "name": "request_delay_sec",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "int",
+                        "default": "0"
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The constructor MUST create missing parent directories and initialize a new database in format version 1. It MUST request file mode 0600 for a new database.",
+                        "When the file already exists, the constructor MUST check the format version, SQLite integrity, lower timestamp bound and access to the nonce records. It MUST NOT reinitialize an invalid database."
+                    ]
+                },
+                "Parameters": {
+                    "path": [
+                        "Absolute database path. An existing target MUST be a regular file and MUST NOT",
+                        "be a symbolic link."
+                    ],
+                    "max_clock_skew_sec": [
+                        "Clock tolerance in seconds, in either direction. The value MUST have type",
+                        "|type|`int` and be nonnegative."
+                    ],
+                    "max_entries": [
+                        "Maximum number of retained entries at which a new reservation is refused. The value",
+                        "MUST have type |type|`int` and be positive."
+                    ],
+                    "request_delay_sec": [
+                        "Additional allowance in seconds for older requests. The value MUST have type",
+                        "|type|`int` and be nonnegative."
+                    ]
+                },
+                "Returns": [
+                    "|None|."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "Invalid configuration, relative path, unsuitable existing file, unsupported format, failed integrity check or missing state row."
+                    ],
+                    "OSError": [
+                        "The filesystem operation to prepare the path or file failed."
+                    ],
+                    "sqlite3.Error": [
+                        "SQLite could not open, initialize or validate the database."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_6d292f5bb86726aeb63e4a163d14902e3b3791af4bd8e383c27c8626028e443b"
+            ]
+        },
+        "sdv.sec.util.nonce.NonceStore.is_timestamp_valid": {
+            "signature": {
+                "text": "NonceStore.is_timestamp_valid(self, req_timestamp: int) -> bool",
+                "parameters": [
+                    {
+                        "name": "req_timestamp",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    }
+                ],
+                "returns": "bool"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "This is an inexpensive precheck. check_and_store MUST perform the authoritative check after acquiring the database transaction lock."
+                    ]
+                },
+                "Parameters": {
+                    "req_timestamp": [
+                        "Request timestamp in seconds since the Unix epoch."
+                    ]
+                },
+                "Returns": [
+                    "|True| when the timestamp is within the current clock window. This result alone does",
+                    "not establish that the request is acceptable."
+                ],
+                "Raises": {}
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_6d292f5bb86726aeb63e4a163d14902e3b3791af4bd8e383c27c8626028e443b"
+            ]
+        },
+        "sdv.sec.util.nonce.NonceStore.check_and_store": {
+            "signature": {
+                "text": "NonceStore.check_and_store(self, nonce: bytes, req_timestamp: int) -> bool",
+                "parameters": [
+                    {
+                        "name": "nonce",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    },
+                    {
+                        "name": "req_timestamp",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    }
+                ],
+                "returns": "bool"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The store MUST read the current time after acquiring the database write lock. It MUST accept timestamps only within the inclusive interval from now minus the clock tolerance and delay allowance to now plus the clock tolerance.",
+                        "For a timestamp within this interval, the store MUST take the greater of the persisted lower bound and the lower endpoint as its cutoff. It MUST reject timestamps below the cutoff and retain reservations whose timestamps equal or exceed it.",
+                        "The store MUST commit the cutoff, removal of older entries and any new reservation in one transaction. A clock rollback, restart or larger time allowance MUST NOT lower the persisted cutoff.",
+                        "The store MUST check for a retained nonce before enforcing capacity. It MUST NOT evict a retained reservation to make room."
+                    ]
+                },
+                "Parameters": {
+                    "nonce": [
+                        "Byte sequence identifying the request. Equality is by byte content across all",
+                        "retained entries."
+                    ],
+                    "req_timestamp": [
+                        "Request timestamp in seconds since the Unix epoch."
+                    ]
+                },
+                "Returns": [
+                    "|True| only after a new reservation commits successfully. |False| if the timestamp is",
+                    "outside the permitted bounds or the nonce is already retained."
+                ],
+                "Raises": {
+                    "NonceStoreFullError": [
+                        "A new, otherwise admissible reservation would exceed capacity after expired entries are removed."
+                    ],
+                    "sqlite3.Error": [
+                        "The database operation failed, including failure to acquire the lock or commit the reservation."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_6d292f5bb86726aeb63e4a163d14902e3b3791af4bd8e383c27c8626028e443b"
+            ]
+        },
+        "sdv.sec.util.nonce.NonceStore.close": {
+            "signature": {
+                "text": "NonceStore.close(self) -> None",
+                "parameters": [],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Closing the store MUST release its connection and preserve committed replay state. Repeated calls MUST have no further effect."
+                    ],
+                    "requires": [
+                        "The caller MUST finish all operations that use the connection before closing the store."
+                    ]
+                },
+                "Parameters": {},
+                "Returns": [
+                    "|None|."
+                ],
+                "Raises": {}
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_6d292f5bb86726aeb63e4a163d14902e3b3791af4bd8e383c27c8626028e443b"
+            ]
+        },
+        "sdv.sec.util.files": {
+            "doc": {
+                "Preamble": {
+                    "profile": "module",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_classes",
+                        "Public_functions"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Checked opens MUST validate ownership and permission bits on the opened descriptors. Renaming or replacing a path entry after opening MUST NOT redirect the returned handle or stream.",
+                        "Callers MUST trust the selected owners and privileged processes. Checks cover Unix mode bits. They do not inspect ACLs or prevent an authorized writer from changing the contents of an open file.",
+                        "Atomic publication requires a local Linux filesystem with working file and directory synchronization. Publication without replacement also requires hard links. Other writers MUST leave temporary entries in the destination directory alone."
+                    ]
+                },
+                "Public_classes": [
+                    "DirectoryPolicy",
+                    "FilePolicy",
+                    "CheckedDirectory"
+                ],
+                "Public_functions": [
+                    "open_directory_checked",
+                    "open_checked",
+                    "write_atomic"
+                ]
+            }
+        },
+        "sdv.sec.util.files.DirectoryPolicy.owner_uid": {
+            "doc": {},
+            "doc_lines": [
+                "The directory's owner UID MUST equal this value."
+            ],
+            "doc_blocks": [
+                "The directory's owner UID MUST equal this value."
+            ],
+            "annotation": "int",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.files.DirectoryPolicy.owner_gid": {
+            "doc": {},
+            "doc_lines": [
+                "The directory's group ID MUST equal this value."
+            ],
+            "doc_blocks": [
+                "The directory's group ID MUST equal this value."
+            ],
+            "annotation": "int",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.files.DirectoryPolicy": {
+            "signature": {
+                "text": "DirectoryPolicy.__init__(self, owner_uid: int = 0, owner_gid: int = 0) -> None",
+                "parameters": [
+                    {
+                        "name": "owner_uid",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": "0"
+                    },
+                    {
+                        "name": "owner_gid",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": "0"
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "class",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_variables"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "A directory MUST match both owner_uid and owner_gid and MUST NOT grant write permission to the group or to others. Group and other read or search bits are permitted."
+                    ],
+                    "constructor": [
+                        "Construction MUST record the expected numeric UID and GID as frozen fields. Both default to zero."
+                    ]
+                },
+                "Public_variables": {
+                    "owner_uid": [
+                        "The directory's owner UID MUST equal this value."
+                    ],
+                    "owner_gid": [
+                        "The directory's group ID MUST equal this value."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_0206b2c434df7e1782cd87c5310e1332a4a043c37bf0cf6db06df27176964612",
+                "/__WTRL_EXAMPLES__/sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a"
+            ]
+        },
+        "sdv.sec.util.files.FilePolicy.owner_uid": {
+            "doc": {},
+            "doc_lines": [
+                "The file's owner UID MUST equal this value."
+            ],
+            "doc_blocks": [
+                "The file's owner UID MUST equal this value."
+            ],
+            "annotation": "int",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.files.FilePolicy.owner_gid": {
+            "doc": {},
+            "doc_lines": [
+                "The file's group ID MUST equal this value."
+            ],
+            "doc_blocks": [
+                "The file's group ID MUST equal this value."
+            ],
+            "annotation": "int",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.files.FilePolicy.allow_group_read": {
+            "doc": {},
+            "doc_lines": [
+                "|False| forbids the group read bit. |True| permits either bit value."
+            ],
+            "doc_blocks": [
+                "|False| forbids the group read bit. |True| permits either bit value."
+            ],
+            "annotation": "bool",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.files.FilePolicy.allow_other_read": {
+            "doc": {},
+            "doc_lines": [
+                "|False| forbids the other read bit. |True| permits either bit value."
+            ],
+            "doc_blocks": [
+                "|False| forbids the other read bit. |True| permits either bit value."
+            ],
+            "annotation": "bool",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.files.FilePolicy": {
+            "signature": {
+                "text": "FilePolicy.__init__(self, owner_uid: int = 0, owner_gid: int = 0, allow_group_read: bool = True, allow_other_read: bool = True) -> None",
+                "parameters": [
+                    {
+                        "name": "owner_uid",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": "0"
+                    },
+                    {
+                        "name": "owner_gid",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": "0"
+                    },
+                    {
+                        "name": "allow_group_read",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bool",
+                        "default": "True"
+                    },
+                    {
+                        "name": "allow_other_read",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bool",
+                        "default": "True"
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "class",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_variables"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The opened object MUST be a regular file matching both owner_uid and owner_gid. Its group and other write bits MUST be clear.",
+                        "If allow_group_read or allow_other_read is false, the corresponding read bit MUST be clear. A true flag permits either value for that bit."
+                    ],
+                    "constructor": [
+                        "Construction MUST record the policy as frozen fields. Both owner IDs default to zero and both read flags default to true."
+                    ]
+                },
+                "Public_variables": {
+                    "owner_uid": [
+                        "The file's owner UID MUST equal this value."
+                    ],
+                    "owner_gid": [
+                        "The file's group ID MUST equal this value."
+                    ],
+                    "allow_group_read": [
+                        "|False| forbids the group read bit. |True| permits either bit value."
+                    ],
+                    "allow_other_read": [
+                        "|False| forbids the other read bit. |True| permits either bit value."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a"
+            ]
+        },
+        "sdv.sec.util.files.CheckedDirectory": {
+            "signature": {
+                "text": "CheckedDirectory.__init__(self, fd: int) -> None",
+                "parameters": [
+                    {
+                        "name": "fd",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "class",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_methods"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Child lookups and publication MUST use the held directory descriptor even if the directory is renamed. The caller MUST finish operations using the handle before closing it.",
+                        "The handle MUST support context management. Closing the parent MUST NOT close previously opened child handles or file streams."
+                    ],
+                    "constructor": [
+                        "The constructor takes ownership of an already trusted descriptor. Callers requiring policy validation MUST obtain their handle through open_directory_checked or open_directory."
+                    ]
+                },
+                "Public_methods": [
+                    "__init__",
+                    "close",
+                    "__enter__",
+                    "__exit__",
+                    "open_directory",
+                    "open_checked"
+                ]
+            }
+        },
+        "sdv.sec.util.files.CheckedDirectory.__init__": {
+            "signature": {
+                "text": "CheckedDirectory.__init__(self, fd: int) -> None",
+                "parameters": [
+                    {
+                        "name": "fd",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The handle MUST take ownership of the supplied descriptor without duplicating it or checking a policy."
+                    ],
+                    "requires": [
+                        "The caller MUST supply an open descriptor for a directory it already trusts."
+                    ]
+                },
+                "Parameters": {
+                    "fd": [
+                        "Directory descriptor. After transfer, the caller MUST NOT close it independently."
+                    ]
+                },
+                "Returns": [
+                    "|None|."
+                ],
+                "Raises": {}
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_0206b2c434df7e1782cd87c5310e1332a4a043c37bf0cf6db06df27176964612"
+            ]
+        },
+        "sdv.sec.util.files.CheckedDirectory.close": {
+            "signature": {
+                "text": "CheckedDirectory.close(self) -> None",
+                "parameters": [],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The handle MUST release its descriptor on the first call and treat repeated calls as no-ops."
+                    ],
+                    "requires": [
+                        "The caller MUST finish all operations using this handle before closing it."
+                    ]
+                },
+                "Parameters": {},
+                "Returns": [
+                    "|None|."
+                ],
+                "Raises": {
+                    "OSError": [
+                        "The operating system reported a failure while closing the descriptor."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_0206b2c434df7e1782cd87c5310e1332a4a043c37bf0cf6db06df27176964612",
+                "/__WTRL_EXAMPLES__/sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a"
+            ]
+        },
+        "sdv.sec.util.files.CheckedDirectory.__enter__": {
+            "signature": {
+                "text": "CheckedDirectory.__enter__(self) -> Self",
+                "parameters": [],
+                "returns": "Self"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Entering the context MUST return the open handle itself."
+                    ]
+                },
+                "Parameters": {},
+                "Returns": [
+                    "|Self|."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "The handle is closed."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_0206b2c434df7e1782cd87c5310e1332a4a043c37bf0cf6db06df27176964612",
+                "/__WTRL_EXAMPLES__/sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a"
+            ]
+        },
+        "sdv.sec.util.files.CheckedDirectory.__exit__": {
+            "signature": {
+                "text": "CheckedDirectory.__exit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, traceback: traceback | None) -> None",
+                "parameters": [
+                    {
+                        "name": "exc_type",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "type[BaseException] | None",
+                        "default": null
+                    },
+                    {
+                        "name": "exc",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "BaseException | None",
+                        "default": null
+                    },
+                    {
+                        "name": "traceback",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "traceback | None",
+                        "default": null
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Leaving the context MUST close the handle, including when the body raises an exception."
+                    ]
+                },
+                "Parameters": {
+                    "exc_type": [
+                        "Exception class, or |None| on normal exit."
+                    ],
+                    "exc": [
+                        "Exception instance, or |None| on normal exit."
+                    ],
+                    "traceback": [
+                        "Exception traceback, or |None| on normal exit."
+                    ]
+                },
+                "Returns": [
+                    "|None|. Exceptions from the body propagate after a successful close."
+                ],
+                "Raises": {
+                    "OSError": [
+                        "Closing the descriptor failed."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_0206b2c434df7e1782cd87c5310e1332a4a043c37bf0cf6db06df27176964612",
+                "/__WTRL_EXAMPLES__/sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a"
+            ]
+        },
+        "sdv.sec.util.files.CheckedDirectory.open_directory": {
+            "signature": {
+                "text": "CheckedDirectory.open_directory(self, name: str | pathlib.Path, policy: sdv.sec.util.files.DirectoryPolicy = DirectoryPolicy(owner_uid=0, owner_gid=0)) -> 'CheckedDirectory'",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "policy",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "DirectoryPolicy",
+                        "default": "DirectoryPolicy(owner_uid=0, owner_gid=0)"
+                    }
+                ],
+                "returns": "CheckedDirectory"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The handle MUST open one child relative to its descriptor without following a symbolic link. It MUST check the opened child against the supplied policy."
+                    ]
+                },
+                "Parameters": {
+                    "name": [
+                        "One nonempty directory entry name. A slash, a single dot and a double dot are",
+                        "invalid."
+                    ],
+                    "policy": [
+                        "Directory policy for the child."
+                    ]
+                },
+                "Returns": [
+                    "An independently owned child handle. The caller MUST close it."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "Invalid name or closed parent handle."
+                    ],
+                    "FilePolicyError": [
+                        "Ownership or permissions violate the directory policy."
+                    ],
+                    "OSError": [
+                        "The operating system could not open or inspect the entry, including when the entry is a symbolic link."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_0206b2c434df7e1782cd87c5310e1332a4a043c37bf0cf6db06df27176964612"
+            ]
+        },
+        "sdv.sec.util.files.CheckedDirectory.open_checked": {
+            "signature": {
+                "text": "CheckedDirectory.open_checked(self, name: str | pathlib.Path, policy: sdv.sec.util.files.FilePolicy = FilePolicy(owner_uid=0, owner_gid=0, allow_group_read=True, allow_other_read=True)) -> <class 'BinaryIO'>",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "policy",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "FilePolicy",
+                        "default": "FilePolicy(owner_uid=0, owner_gid=0, allow_group_read=True, allow_other_read=True)"
+                    }
+                ],
+                "returns": "BinaryIO"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The handle MUST open one entry relative to its descriptor without following a symbolic link or waiting for a FIFO writer. It MUST check the file policy on the descriptor used for reading."
+                    ]
+                },
+                "Parameters": {
+                    "name": [
+                        "One nonempty directory entry name. A slash, a single dot and a double dot are",
+                        "invalid."
+                    ],
+                    "policy": [
+                        "File policy for the entry."
+                    ]
+                },
+                "Returns": [
+                    "A read-only binary stream owning the checked descriptor. The caller MUST close it."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "Invalid name or closed directory handle."
+                    ],
+                    "FilePolicyError": [
+                        "The opened object is not regular or its ownership or permissions violate the file policy."
+                    ],
+                    "OSError": [
+                        "The operating system could not open or inspect the entry, including when the entry is a symbolic link."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_00366995358ff533d9a344bf73003b1071523ddaa257d1783e018ea1c13be907",
+                "/__WTRL_EXAMPLES__/sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a"
+            ]
+        },
+        "sdv.sec.util.files.open_directory_checked": {
+            "signature": {
+                "text": "open_directory_checked(path: str | pathlib.Path, policy: sdv.sec.util.files.DirectoryPolicy = DirectoryPolicy(owner_uid=0, owner_gid=0), *, parent_policy: sdv.sec.util.files.DirectoryPolicy = DirectoryPolicy(owner_uid=0, owner_gid=0), dir_fd: int | None = None) -> sdv.sec.util.files.CheckedDirectory",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "policy",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "DirectoryPolicy",
+                        "default": "DirectoryPolicy(owner_uid=0, owner_gid=0)"
+                    },
+                    {
+                        "name": "parent_policy",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "DirectoryPolicy",
+                        "default": "DirectoryPolicy(owner_uid=0, owner_gid=0)"
+                    },
+                    {
+                        "name": "dir_fd",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "int | None",
+                        "default": "None"
+                    }
+                ],
+                "returns": "CheckedDirectory"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "For an absolute path, the function MUST start at the filesystem root and open each component relative to the preceding descriptor. It MUST apply parent_policy to every ancestor and policy to the target, including when the target is the root.",
+                        "With dir_fd supplied, the function MUST open only the named child and check it against policy. The caller retains ownership of dir_fd. This form does not apply parent_policy.",
+                        "Both forms MUST NOT follow symbolic links."
+                    ],
+                    "requires": [
+                        "When supplying dir_fd, the caller MUST provide an open descriptor for a directory it already trusts."
+                    ]
+                },
+                "Parameters": {
+                    "path": [
+                        "Absolute path rooted at / without a double-dot component, or one child name when",
+                        "dir_fd is supplied."
+                    ],
+                    "policy": [
+                        "Ownership and permissions required of the target directory."
+                    ],
+                    "parent_policy": [
+                        "Ownership and permissions required of ancestors during an absolute walk."
+                    ],
+                    "dir_fd": [
+                        "Optional borrowed directory descriptor. A child name MUST be nonempty and contain",
+                        "no slash, and MUST NOT be a single or double dot."
+                    ]
+                },
+                "Returns": [
+                    "A handle owning the checked target descriptor. The caller MUST close it."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "Invalid absolute path or child name."
+                    ],
+                    "FilePolicyError": [
+                        "Ownership or permissions violate the directory policy."
+                    ],
+                    "OSError": [
+                        "Opening or inspecting a directory failed, for example at a symbolic link or a component that is not a directory."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a"
+            ]
+        },
+        "sdv.sec.util.files.open_checked": {
+            "signature": {
+                "text": "open_checked(path: str | pathlib.Path, policy: sdv.sec.util.files.FilePolicy = FilePolicy(owner_uid=0, owner_gid=0, allow_group_read=True, allow_other_read=True), *, directory_policy: sdv.sec.util.files.DirectoryPolicy = DirectoryPolicy(owner_uid=0, owner_gid=0)) -> <class 'BinaryIO'>",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "policy",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "FilePolicy",
+                        "default": "FilePolicy(owner_uid=0, owner_gid=0, allow_group_read=True, allow_other_read=True)"
+                    },
+                    {
+                        "name": "directory_policy",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "DirectoryPolicy",
+                        "default": "DirectoryPolicy(owner_uid=0, owner_gid=0)"
+                    }
+                ],
+                "returns": "BinaryIO"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The function MUST check every directory from the root through the parent against directory_policy, then check the opened file against policy. It MUST NOT follow symbolic links at any component or reopen the checked file by name."
+                    ]
+                },
+                "Parameters": {
+                    "path": [
+                        "Absolute file path rooted at / with no double-dot component."
+                    ],
+                    "policy": [
+                        "File policy for the target."
+                    ],
+                    "directory_policy": [
+                        "Directory policy for every ancestor, including the root."
+                    ]
+                },
+                "Returns": [
+                    "A read-only binary stream owning the checked descriptor. The caller MUST close it."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "The path is invalid or lacks a file name."
+                    ],
+                    "FilePolicyError": [
+                        "An ancestor violates the directory policy, or the opened file violates the file policy."
+                    ],
+                    "OSError": [
+                        "An operating system error occurred while traversing the path or opening or inspecting the file."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_00366995358ff533d9a344bf73003b1071523ddaa257d1783e018ea1c13be907"
+            ]
+        },
+        "sdv.sec.util.files.write_atomic": {
+            "signature": {
+                "text": "write_atomic(directory: sdv.sec.util.files.CheckedDirectory, name: str | pathlib.Path, data: bytes, *, mode: int = 384, replace: bool = False) -> None",
+                "parameters": [
+                    {
+                        "name": "directory",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "CheckedDirectory",
+                        "default": null
+                    },
+                    {
+                        "name": "name",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "data",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    },
+                    {
+                        "name": "mode",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "int",
+                        "default": "384"
+                    },
+                    {
+                        "name": "replace",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "bool",
+                        "default": "False"
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The function MUST write all data to a new file in the held directory, set its mode and synchronize it before making the destination entry visible. The file receives the ownership of a newly created file in that directory.",
+                        "Without replacement, publication MUST fail if the name exists. Concurrent creators of the same absent entry MUST NOT overwrite one another.",
+                        "With replacement, publication MUST atomically install the new file at the destination name. If the destination is a symbolic link, publication replaces the link itself. Readers holding the old file descriptor retain access to the old file.",
+                        "The function MUST synchronize the directory before returning successfully. A cleanup or directory synchronization failure after publication MUST be reported as FilePublishedError."
+                    ]
+                },
+                "Parameters": {
+                    "directory": [
+                        "Open destination handle, owned by the caller."
+                    ],
+                    "name": [
+                        "One nonempty directory entry name. A slash, a single dot and a double dot are",
+                        "invalid."
+                    ],
+                    "data": [
+                        "Complete byte content of the new file, including an empty byte string."
+                    ],
+                    "mode": [
+                        "Final permission bits, default 0o600. Only bits in 0o755 are permitted."
+                    ],
+                    "replace": [
+                        "Defaults to |False| for exclusive creation. Supply |True| to allow atomic",
+                        "replacement."
+                    ]
+                },
+                "Returns": [
+                    "|None| after publication and directory synchronization."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "Invalid name or mode, closed handle, or collision between the generated temporary name and destination name."
+                    ],
+                    "FileExistsError": [
+                        "Exclusive publication found an existing entry, or the temporary file name already existed."
+                    ],
+                    "FilePublishedError": [
+                        "The new entry has already been published. Temporary entry cleanup or directory synchronization failed."
+                    ],
+                    "OSError": [
+                        "A filesystem operation failed before publication."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a"
+            ]
+        },
+        "sdv.sec.util.sshsig": {
+            "doc": {
+                "Preamble": {
+                    "profile": "module",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_classes",
+                        "Public_functions"
+                    ]
+                },
+                "Public_classes": [
+                    "ExecutionPolicy"
+                ],
+                "Public_functions": [
+                    "sign_data",
+                    "sign_data_async",
+                    "verify_data"
+                ],
+                "Contract": {
+                    "general": [
+                        "The module MUST use the configured OpenSSH executable for detached signatures.",
+                        "The caller MUST keep the executable, key and registry paths under trusted control."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.sshsig.ExecutionPolicy.ssh_keygen": {
+            "doc": {},
+            "doc_lines": [
+                "Path to the trusted ssh-keygen executable. To resolve a leading tilde, the caller",
+                "MUST expand it before constructing the policy."
+            ],
+            "doc_blocks": [
+                "Path to the trusted ssh-keygen executable. To resolve a leading tilde, the caller",
+                "MUST expand it before constructing the policy."
+            ],
+            "annotation": "str | pathlib.Path",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.sshsig.ExecutionPolicy.timeout_sec": {
+            "doc": {},
+            "doc_lines": [
+                "Time budget in seconds, including any wait for user interaction. Callers MUST",
+                "supply a finite positive value."
+            ],
+            "doc_blocks": [
+                "Time budget in seconds, including any wait for user interaction. Callers MUST",
+                "supply a finite positive value."
+            ],
+            "annotation": "float",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.sshsig.ExecutionPolicy.allow_interaction": {
+            "doc": {},
+            "doc_lines": [
+                "|False| disables Askpass and agent access. |True| permits the configured Askpass",
+                "helper and agent during signing unless terminal_only is enabled."
+            ],
+            "doc_blocks": [
+                "|False| disables Askpass and agent access. |True| permits the configured Askpass",
+                "helper and agent during signing unless terminal_only is enabled."
+            ],
+            "annotation": "bool",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.sshsig.ExecutionPolicy.terminal_only": {
+            "doc": {},
+            "doc_lines": [
+                "Requires allow_interaction. Signing MUST use the caller's foreground terminal",
+                "for prompts and disable Askpass and agent access. Defaults to |False|."
+            ],
+            "doc_blocks": [
+                "Requires allow_interaction. Signing MUST use the caller's foreground terminal",
+                "for prompts and disable Askpass and agent access. Defaults to |False|."
+            ],
+            "annotation": "bool",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.sshsig.ExecutionPolicy": {
+            "signature": {
+                "text": "ExecutionPolicy.__init__(self, ssh_keygen: str | pathlib.Path = '', timeout_sec: float = 10.0, allow_interaction: bool = False, terminal_only: bool = False) -> None",
+                "parameters": [
+                    {
+                        "name": "ssh_keygen",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": "''"
+                    },
+                    {
+                        "name": "timeout_sec",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "float",
+                        "default": "10.0"
+                    },
+                    {
+                        "name": "allow_interaction",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bool",
+                        "default": "False"
+                    },
+                    {
+                        "name": "terminal_only",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bool",
+                        "default": "False"
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "class",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_variables"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The policy MUST keep the executable, time limit and interaction permission together for one invocation."
+                    ],
+                    "constructor": [
+                        "Construction MUST record the supplied settings as frozen fields. Interaction defaults to disabled. The time limit MUST be finite and positive."
+                    ]
+                },
+                "Public_variables": {
+                    "ssh_keygen": [
+                        "Path to the trusted ssh-keygen executable. To resolve a leading tilde, the caller",
+                        "MUST expand it before constructing the policy."
+                    ],
+                    "timeout_sec": [
+                        "Time budget in seconds, including any wait for user interaction. Callers MUST",
+                        "supply a finite positive value."
+                    ],
+                    "allow_interaction": [
+                        "|False| disables Askpass and agent access. |True| permits the configured Askpass",
+                        "helper and agent during signing unless terminal_only is enabled."
+                    ],
+                    "terminal_only": [
+                        "Requires allow_interaction. Signing MUST use the caller's foreground terminal",
+                        "for prompts and disable Askpass and agent access. Defaults to |False|."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_0973a6b4b8201a46e837fac12b593e251705bd908edb3ea13d923dc7aa8f55cc",
+                "/__WTRL_EXAMPLES__/sha256_e254061e0f0c634f21ddda01f798132ac0f8db28d79a489df7f4da35e9591fcb"
+            ]
+        },
+        "sdv.sec.util.sshsig.sign_data": {
+            "signature": {
+                "text": "sign_data(data: bytes, key_path: str | pathlib.Path, namespace: str, *, execution_policy: sdv.sec.util.sshsig.ExecutionPolicy) -> bytes",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    },
+                    {
+                        "name": "key_path",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "namespace",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str",
+                        "default": null
+                    },
+                    {
+                        "name": "execution_policy",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "ExecutionPolicy",
+                        "default": null
+                    }
+                ],
+                "returns": "bytes"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "A signature produced by this API MUST cover the exact data bytes in the supplied namespace using the selected signing key."
+                    ],
+                    "requires": [
+                        "The caller MUST supply the namespace agreed upon by signer and verifier.",
+                        "For terminal-only signing the caller MUST have exclusive use of the foreground terminal for the prompt."
+                    ]
+                },
+                "Parameters": {
+                    "data": [
+                        "Exact message bytes to sign."
+                    ],
+                    "key_path": [
+                        "Path selecting the OpenSSH signing key, including a hardware-backed key handle.",
+                        "The module passes this path to OpenSSH as supplied. To resolve a leading tilde,",
+                        "the caller MUST expand it before the call."
+                    ],
+                    "namespace": [
+                        "SSHSIG namespace for this use of the message."
+                    ],
+                    "execution_policy": [
+                        "Explicit settings for OpenSSH execution."
+                    ]
+                },
+                "Returns": [
+                    "The detached, ASCII-armored OpenSSH signature as bytes."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "The namespace is empty or an argument contains a null byte."
+                    ],
+                    "TimeoutError": [
+                        "The child exceeded the execution time budget."
+                    ],
+                    "OSError": [
+                        "Terminal access, process startup or communication failed."
+                    ],
+                    "SshSigError": [
+                        "The process lacks foreground terminal access, or OpenSSH failed to produce a",
+                        "signature or exceeded the output limit."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_e254061e0f0c634f21ddda01f798132ac0f8db28d79a489df7f4da35e9591fcb"
+            ]
+        },
+        "sdv.sec.util.sshsig.sign_data_async": {
+            "signature": {
+                "text": "sign_data_async(data: bytes, key_path: str | pathlib.Path, namespace: str, *, execution_policy: sdv.sec.util.sshsig.ExecutionPolicy) -> bytes",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    },
+                    {
+                        "name": "key_path",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "namespace",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str",
+                        "default": null
+                    },
+                    {
+                        "name": "execution_policy",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "ExecutionPolicy",
+                        "default": null
+                    }
+                ],
+                "returns": "bytes"
+            },
+            "traits": [
+                "coroutine"
+            ],
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Signing MUST follow the same contract as sign_data without blocking the event loop.",
+                        "On task cancellation, the operation MUST stop and reap its child before propagating cancellation."
+                    ],
+                    "requires": [
+                        "The caller MUST supply the namespace agreed upon by signer and verifier.",
+                        "For terminal-only signing the caller MUST have exclusive use of the foreground terminal for the prompt."
+                    ]
+                },
+                "Parameters": {
+                    "data": [
+                        "Exact message bytes to sign."
+                    ],
+                    "key_path": [
+                        "OpenSSH signing key path, supplied as given. Expand a leading tilde before the call."
+                    ],
+                    "namespace": [
+                        "Expected SSHSIG namespace."
+                    ],
+                    "execution_policy": [
+                        "OpenSSH execution and interaction settings."
+                    ]
+                },
+                "Returns": [
+                    "The detached, ASCII-armored OpenSSH signature as bytes."
+                ],
+                "Raises": {
+                    "asyncio.CancelledError": [
+                        "The calling task was cancelled."
+                    ],
+                    "ValueError": [
+                        "Invalid namespace or process argument."
+                    ],
+                    "TimeoutError": [
+                        "The signing process exceeded its time budget."
+                    ],
+                    "OSError": [
+                        "Terminal access, process startup or communication failed."
+                    ],
+                    "SshSigError": [
+                        "The terminal or signing operation failed to meet the execution contract."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_0973a6b4b8201a46e837fac12b593e251705bd908edb3ea13d923dc7aa8f55cc"
+            ]
+        },
+        "sdv.sec.util.sshsig.verify_data": {
+            "signature": {
+                "text": "verify_data(data: bytes, signature: bytes, identity: str, allowed_signers: str | pathlib.Path, namespace: str, *, execution_policy: sdv.sec.util.sshsig.ExecutionPolicy) -> bool",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    },
+                    {
+                        "name": "signature",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    },
+                    {
+                        "name": "identity",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str",
+                        "default": null
+                    },
+                    {
+                        "name": "allowed_signers",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | pathlib.Path",
+                        "default": null
+                    },
+                    {
+                        "name": "namespace",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str",
+                        "default": null
+                    },
+                    {
+                        "name": "execution_policy",
+                        "kind": "KEYWORD_ONLY",
+                        "annotation": "ExecutionPolicy",
+                        "default": null
+                    }
+                ],
+                "returns": "bool"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "Verification success MUST bind the exact data and signature to the expected identity and namespace under the supplied allowed-signers registry."
+                    ],
+                    "requires": [
+                        "The caller MUST select the expected identity, namespace and trusted registry from its authorization context."
+                    ]
+                },
+                "Parameters": {
+                    "data": [
+                        "Exact message bytes to verify."
+                    ],
+                    "signature": [
+                        "Detached, ASCII-armored OpenSSH signature as bytes."
+                    ],
+                    "identity": [
+                        "Expected signer principal."
+                    ],
+                    "allowed_signers": [
+                        "Path to the OpenSSH allowed-signers file.",
+                        "The module passes this path to OpenSSH as supplied. To resolve a leading tilde,",
+                        "the caller MUST expand it before the call."
+                    ],
+                    "namespace": [
+                        "Expected SSHSIG namespace for this use of the message."
+                    ],
+                    "execution_policy": [
+                        "Explicit settings for OpenSSH execution."
+                    ]
+                },
+                "Returns": [
+                    "|True| for an authorized signature. |False| for a definite rejection."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "The identity or namespace is empty or an argument contains a null byte."
+                    ],
+                    "TimeoutError": [
+                        "The child exceeded the execution time budget."
+                    ],
+                    "OSError": [
+                        "Temporary file handling, process startup or communication failed."
+                    ],
+                    "SshSigError": [
+                        "OpenSSH reported an operational or unrecognized failure or exceeded the output limit."
+                    ]
+                }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_e254061e0f0c634f21ddda01f798132ac0f8db28d79a489df7f4da35e9591fcb"
+            ]
+        }
+    },
+    "__WTRL_EXAMPLES__": {
+        "sha256_6d292f5bb86726aeb63e4a163d14902e3b3791af4bd8e383c27c8626028e443b": {
+            "lang": "python",
+            "hash": "6d292f5bb86726aeb63e4a163d14902e3b3791af4bd8e383c27c8626028e443b",
+            "code": "import secrets\nimport time\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom sdv.sec.util.nonce import NonceStore\n\nnonce = secrets.token_bytes(32)\ntimestamp = int(time.time())\n\nwith TemporaryDirectory() as directory:\n    database = Path(directory).resolve() / \"nonces.sqlite3\"\n    store = NonceStore(database)\n    try:\n        print(\"Within clock window:\", store.is_timestamp_valid(timestamp))\n        print(\"First request:\", store.check_and_store(nonce, timestamp))\n    finally:\n        store.close()\n\n    with NonceStore(database) as store:\n        print(\"Same request after reopening:\", store.check_and_store(nonce, timestamp))\n",
+            "referenced_by": [
+                "sdv.sec.util.nonce.NonceStore.__init__",
+                "sdv.sec.util.nonce.NonceStore.check_and_store",
+                "sdv.sec.util.nonce.NonceStore.close",
+                "sdv.sec.util.nonce.NonceStore.is_timestamp_valid"
+            ]
+        },
+        "sha256_39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a": {
+            "lang": "python",
+            "hash": "39bc2fba36a1260aac46b15b9d8dcb2034315b55f394bbe628d92b467ea0865a",
+            "code": "import os\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom sdv.sec.util.files import DirectoryPolicy, FilePolicy, open_directory_checked, write_atomic\n\nwith TemporaryDirectory() as workspace:\n    root = Path(workspace)\n    config = root / \"config\"\n    config.mkdir(mode=0o700)\n    owner = DirectoryPolicy(config.stat().st_uid, config.stat().st_gid)\n    anchor = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\n    try:\n        with open_directory_checked(\"config\", owner, dir_fd=anchor) as directory:\n            write_atomic(directory, \"port\", b\"8443\\n\")\n            policy = FilePolicy(os.getuid(), owner.owner_gid, False, False)\n            with directory.open_checked(\"port\", policy) as stream:\n                print(int(stream.read()))\n    finally:\n        os.close(anchor)\n",
+            "referenced_by": [
+                "sdv.sec.util.files.CheckedDirectory.__enter__",
+                "sdv.sec.util.files.CheckedDirectory.__exit__",
+                "sdv.sec.util.files.CheckedDirectory.close",
+                "sdv.sec.util.files.CheckedDirectory.open_checked",
+                "sdv.sec.util.files.DirectoryPolicy",
+                "sdv.sec.util.files.FilePolicy",
+                "sdv.sec.util.files.open_directory_checked",
+                "sdv.sec.util.files.write_atomic"
+            ]
+        },
+        "sha256_0206b2c434df7e1782cd87c5310e1332a4a043c37bf0cf6db06df27176964612": {
+            "lang": "python",
+            "hash": "0206b2c434df7e1782cd87c5310e1332a4a043c37bf0cf6db06df27176964612",
+            "code": "import os\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom sdv.sec.util.files import CheckedDirectory, DirectoryPolicy\n\nwith TemporaryDirectory() as workspace:\n    root = Path(workspace)\n    child = root / \"incoming\"\n    child.mkdir(mode=0o700)\n    owner = DirectoryPolicy(os.getuid(), child.stat().st_gid)\n\n    # This process owns the private workspace and transfers its descriptor to parent.\n    fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\n    with CheckedDirectory(fd) as parent:\n        with parent.open_directory(\"incoming\", owner):\n            parent.close()\n            print(\"The child handle is still open.\")\n",
+            "referenced_by": [
+                "sdv.sec.util.files.CheckedDirectory.__enter__",
+                "sdv.sec.util.files.CheckedDirectory.__exit__",
+                "sdv.sec.util.files.CheckedDirectory.__init__",
+                "sdv.sec.util.files.CheckedDirectory.close",
+                "sdv.sec.util.files.CheckedDirectory.open_directory",
+                "sdv.sec.util.files.DirectoryPolicy"
+            ]
+        },
+        "sha256_00366995358ff533d9a344bf73003b1071523ddaa257d1783e018ea1c13be907": {
+            "lang": "python",
+            "hash": "00366995358ff533d9a344bf73003b1071523ddaa257d1783e018ea1c13be907",
+            "code": "from sdv.sec.util.files import open_checked\n\nwith open_checked(\"/etc/passwd\") as stream:\n    entries = sum(1 for line in stream if line.strip())\n\nprint(\"Local passwd entries:\", entries)\n",
+            "referenced_by": [
+                "sdv.sec.util.files.CheckedDirectory.open_checked",
+                "sdv.sec.util.files.open_checked"
+            ]
+        },
+        "sha256_e254061e0f0c634f21ddda01f798132ac0f8db28d79a489df7f4da35e9591fcb": {
+            "lang": "python",
+            "hash": "e254061e0f0c634f21ddda01f798132ac0f8db28d79a489df7f4da35e9591fcb",
+            "code": "import argparse\n\nfrom sdv.sec.util.sshsig import ExecutionPolicy, sign_data, verify_data\n\nparser = argparse.ArgumentParser()\nparser.add_argument(\"key\")\nparser.add_argument(\"allowed_signers\")\nargs = parser.parse_args()\n\npolicy = ExecutionPolicy(ssh_keygen=\"ssh-keygen\", timeout_sec=10)\nnamespace = \"example@sdv\"\nmessage = b\"port=8443\\n\"\nsignature = sign_data(message, args.key, namespace, execution_policy=policy)\n\nfor candidate in (message, b\"port=8080\\n\"):\n    accepted = verify_data(candidate, signature, \"alice\", args.allowed_signers,\n                           namespace, execution_policy=policy)\n    print(candidate.strip().decode(), accepted)\n",
+            "referenced_by": [
+                "sdv.sec.util.sshsig.ExecutionPolicy",
+                "sdv.sec.util.sshsig.sign_data",
+                "sdv.sec.util.sshsig.verify_data"
+            ]
+        },
+        "sha256_0973a6b4b8201a46e837fac12b593e251705bd908edb3ea13d923dc7aa8f55cc": {
+            "lang": "python",
+            "hash": "0973a6b4b8201a46e837fac12b593e251705bd908edb3ea13d923dc7aa8f55cc",
+            "code": "import argparse\nimport asyncio\nimport sys\nfrom pathlib import Path\n\nfrom sdv.sec.util.sshsig import ExecutionPolicy, sign_data_async\n\n\nasync def main() -> None:\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"key\", type=Path)\n    parser.add_argument(\"message\", type=Path)\n    args = parser.parse_args()\n\n    policy = ExecutionPolicy(ssh_keygen=\"ssh-keygen\", timeout_sec=60,\n                             allow_interaction=True, terminal_only=True)\n    signature = await sign_data_async(args.message.read_bytes(), args.key, \"example@sdv\",\n                                      execution_policy=policy)\n    sys.stdout.buffer.write(signature)\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+            "referenced_by": [
+                "sdv.sec.util.sshsig.ExecutionPolicy",
+                "sdv.sec.util.sshsig.sign_data_async"
+            ]
+        }
+    }
+}

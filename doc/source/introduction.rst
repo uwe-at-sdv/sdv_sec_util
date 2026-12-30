@@ -8,6 +8,9 @@ of the same nonce, and read its configuration from a trusted location.
 :wtrl_pkg:`sdv-sec-util` provides these operations so that applications can share their
 implementation. We extend the package as concrete needs arise in SDV projects.
 
+An LLM-friendly version of reference and examples is available:
+:download:`Download JSON <../doc-json/sdv-sec-util-with-examples.wtrl.core.rfc-2119.json>`
+
 Installation
 ============
 

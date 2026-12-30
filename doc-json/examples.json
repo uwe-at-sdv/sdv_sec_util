@@ -1,0 +1,74 @@
+{
+    "$schema": "https://sci-d-vis.com/schema/wtrl-example-refs-json-0.1.1.schema.json",
+    "$id": "urn:sdv-sec-util:local:wtrl-example-refs-json:0.1.1",
+    "__WTRL_VERSION__": {
+        "waterloo": "0.26.1",
+        "waterlint_min": "0.1.0",
+        "schema": "0.1.1"
+    },
+    "__WTRL_EXAMPLE_REFS__": {
+        "sdv.sec.util.nonce.NonceStore.__init__": [
+            "doc/source/examples/replay.py"
+        ],
+        "sdv.sec.util.nonce.NonceStore.is_timestamp_valid": [
+            "doc/source/examples/replay.py"
+        ],
+        "sdv.sec.util.nonce.NonceStore.check_and_store": [
+            "doc/source/examples/replay.py"
+        ],
+        "sdv.sec.util.nonce.NonceStore.close": [
+            "doc/source/examples/replay.py"
+        ],
+        "sdv.sec.util.files.DirectoryPolicy": [
+            "doc/source/examples/write_checked.py",
+            "doc/source/examples/adopt_directory.py"
+        ],
+        "sdv.sec.util.files.FilePolicy": [
+            "doc/source/examples/write_checked.py"
+        ],
+        "sdv.sec.util.files.CheckedDirectory.__init__": [
+            "doc/source/examples/adopt_directory.py"
+        ],
+        "sdv.sec.util.files.CheckedDirectory.close": [
+            "doc/source/examples/adopt_directory.py",
+            "doc/source/examples/write_checked.py"
+        ],
+        "sdv.sec.util.files.CheckedDirectory.__enter__": [
+            "doc/source/examples/adopt_directory.py",
+            "doc/source/examples/write_checked.py"
+        ],
+        "sdv.sec.util.files.CheckedDirectory.__exit__": [
+            "doc/source/examples/adopt_directory.py",
+            "doc/source/examples/write_checked.py"
+        ],
+        "sdv.sec.util.files.CheckedDirectory.open_directory": [
+            "doc/source/examples/adopt_directory.py"
+        ],
+        "sdv.sec.util.files.CheckedDirectory.open_checked": [
+            "doc/source/examples/read_checked.py",
+            "doc/source/examples/write_checked.py"
+        ],
+        "sdv.sec.util.files.open_directory_checked": [
+            "doc/source/examples/write_checked.py"
+        ],
+        "sdv.sec.util.files.open_checked": [
+            "doc/source/examples/read_checked.py"
+        ],
+        "sdv.sec.util.files.write_atomic": [
+            "doc/source/examples/write_checked.py"
+        ],
+        "sdv.sec.util.sshsig.ExecutionPolicy": [
+            "doc/source/examples/sign_and_verify.py",
+            "doc/source/examples/sign_async.py"
+        ],
+        "sdv.sec.util.sshsig.sign_data": [
+            "doc/source/examples/sign_and_verify.py"
+        ],
+        "sdv.sec.util.sshsig.sign_data_async": [
+            "doc/source/examples/sign_async.py"
+        ],
+        "sdv.sec.util.sshsig.verify_data": [
+            "doc/source/examples/sign_and_verify.py"
+        ]
+    }
+}

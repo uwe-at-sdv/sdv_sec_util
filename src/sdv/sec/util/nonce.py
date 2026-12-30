@@ -173,7 +173,7 @@ class NonceStore:
 				Contract, Parameters, Returns, Raises
 		Contract:
 			general:
-				This is an inexpensive precheck. check_and_store |must| perform the authoritative
+				This is an inexpensive precheck. check_and_store |must| perform the authoritative\
 				check after acquiring the database transaction lock.
 		Parameters:
 			req_timestamp:
@@ -182,8 +182,6 @@ class NonceStore:
 			|True| when the timestamp is within the current clock window. This result alone does
 			not establish that the request is acceptable.
 		Raises:
-			ValueError:
-				The store is closed.
 		"""
 		return self._within_window(req_timestamp, time.time())
 
