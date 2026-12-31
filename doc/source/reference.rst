@@ -189,3 +189,20 @@ SSH-signatures
 .. rubric:: Examples
 
 * :ref:`section_sign_and_verify`
+
+SSH public keys
+===============
+
+.. wtrl_autodoc_module:: sdv.sec.util.sshkeys
+
+.. wtrl_autodoc_class:: sdv.sec.util.sshkeys.PublicKeyInfo
+
+``PublicKeyInfo.is_security_key``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.sshkeys.PublicKeyInfo.is_security_key
+
+``sshkeys.parse_public_key``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_function:: sdv.sec.util.sshkeys.parse_public_key

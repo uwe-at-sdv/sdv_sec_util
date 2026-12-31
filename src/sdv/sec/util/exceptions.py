@@ -16,3 +16,7 @@ class FilePublishedError(BaseError):
 
 class SshSigError(BaseError):
 	"""OpenSSH failed to sign or could not establish a verification result."""
+
+
+class PublicKeyFormatError(BaseError):
+	"""The supplied record is malformed or uses an unsupported SSH public key format."""
