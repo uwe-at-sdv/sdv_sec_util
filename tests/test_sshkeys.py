@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import shutil
 import subprocess
 
@@ -23,6 +24,8 @@ def test_openssh_metadata(tmp_path, algorithm, bits):
     assert info == parse_public_key(record.decode().rstrip() + "\r\n")
     assert info.comment == "two words"
     assert info.rsa_bits == (bits if algorithm == "rsa" else None)
+    blob = base64.b64decode(record.split()[1])
+    assert info.fingerprint_sha256_bytes() == hashlib.sha256(blob).digest()
     assert not info.is_security_key()
     assert info.fingerprint_sha256 == subprocess.check_output(
         ["ssh-keygen", "-lf", public, "-E", "sha256"], text=True).split()[1]

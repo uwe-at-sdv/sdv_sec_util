@@ -96,3 +96,28 @@ The terminal-only policy disables SSH agent and Askpass access.
 
 .. literalinclude:: examples/sign_async.py
    :language: python
+
+.. _section_inspect_public_key:
+
+Inspect a public key
+====================
+
+This example creates a temporary software Ed25519 key with OpenSSH, then
+prints the parsed metadata and raw fingerprint prefix. The private key remains
+inside the temporary directory and is removed when the program exits.
+
+.. literalinclude:: examples/inspect_public_key.py
+   :language: python
+
+.. _section_classify_security_key:
+
+Classify the OpenSSH security-key format
+========================================
+
+This example builds a structurally valid synthetic ``sk-ssh-ed25519`` record
+and shows that the parser recognizes the OpenSSH security-key type. It does
+not represent a key enrolled on a physical authenticator and cannot be used
+for signing.
+
+.. literalinclude:: examples/classify_security_key.py
+   :language: python

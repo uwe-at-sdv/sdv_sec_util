@@ -202,12 +202,27 @@ SSH public keys
 
 .. wtrl_autodoc_method:: sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256_bytes
 
+.. rubric:: Examples
+
+* :ref:`section_inspect_public_key`
+
 ``PublicKeyInfo.is_security_key``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_method:: sdv.sec.util.sshkeys.PublicKeyInfo.is_security_key
 
+.. rubric:: Examples
+
+* :ref:`section_inspect_public_key`
+* :ref:`section_classify_security_key`
+
 ``sshkeys.parse_public_key``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_function:: sdv.sec.util.sshkeys.parse_public_key
+
+.. rubric:: Examples
+
+* :ref:`section_inspect_public_key`
+* :ref:`section_classify_security_key`
+

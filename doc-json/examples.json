@@ -69,6 +69,14 @@
         ],
         "sdv.sec.util.sshsig.verify_data": [
             "doc/source/examples/sign_and_verify.py"
+        ],
+        "sdv.sec.util.sshkeys.PublicKeyInfo": [
+            "doc/source/examples/inspect_public_key.py",
+            "doc/source/examples/classify_security_key.py"
+        ],
+        "sdv.sec.util.sshkeys.parse_public_key": [
+            "doc/source/examples/inspect_public_key.py",
+            "doc/source/examples/classify_security_key.py"
         ]
     }
 }

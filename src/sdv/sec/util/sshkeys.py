@@ -45,13 +45,38 @@ class PublicKeyInfo:
 		rsa_bits:
 			Bit length of the RSA modulus. For other key types this field |must| be |None|.
 	Public_methods:
-		is_security_key
+		fingerprint_sha256_bytes, is_security_key
 	"""
 
 	key_type: str
 	fingerprint_sha256: str
 	comment: str | None
 	rsa_bits: int | None
+
+	def fingerprint_sha256_bytes(self) -> bytes:
+		r"""
+		Preamble:
+			profile:
+				method
+			normative_sections:
+				Contract, Parameters, Returns, Raises
+		Contract:
+			general:
+				The result |must| contain the digest encoded by fingerprint_sha256.
+		Parameters:
+		Returns:
+			The 32 raw SHA-256 digest bytes.
+		Raises:
+			ValueError:
+				The stored fingerprint has an invalid prefix, length or Base64 encoding.
+		"""
+		prefix = "SHA256:"
+		if not self.fingerprint_sha256.startswith(prefix):
+			raise ValueError("Expected an OpenSSH SHA256 fingerprint")
+		encoded = self.fingerprint_sha256[len(prefix):]
+		if len(encoded) != 43 or "=" in encoded:
+			raise ValueError("Expected an unpadded SHA256 fingerprint")
+		return base64.b64decode(encoded + "=", validate=True)
 
 	def is_security_key(self) -> bool:
 		r"""

@@ -1,12 +1,12 @@
 {
     "$schema": "https://sci-d-vis.com/schema/wtrl-json-0.3.0.schema.json",
-    "$id": "urn:waterlint:wtrl-json:0.26.1:core:rfc-2119:f2c466ae1e84beee815e484b379e239dbca9fc2c136e91e26b367d5406889ba1",
+    "$id": "urn:waterlint:wtrl-json:0.26.1:core:rfc-2119:48ff5aff35a536f909fd06f9b86bdc7d8625cf26630453dc20335c1f34fd37b7",
     "__WTRL_VERSION__": {
         "waterloo": "0.26.1",
         "schema": "0.3.0"
     },
     "__WTRL_META__": {
-        "generated_at": "2026-12-30T17:27:29+01:00",
+        "generated_at": "2026-12-31T09:43:51+01:00",
         "generator": "waterlint",
         "scope": "core",
         "flavour": "rfc-2119"
@@ -51,14 +51,16 @@
     "__WTRL_TOC_MODULES__": {
         "sdv.sec.util.nonce": "/__WTRL_OBJECTS__/sdv.sec.util.nonce",
         "sdv.sec.util.files": "/__WTRL_OBJECTS__/sdv.sec.util.files",
-        "sdv.sec.util.sshsig": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig"
+        "sdv.sec.util.sshsig": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig",
+        "sdv.sec.util.sshkeys": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys"
     },
     "__WTRL_TOC_CLASSES__": {
         "sdv.sec.util.nonce.NonceStore": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore",
         "sdv.sec.util.files.DirectoryPolicy": "/__WTRL_OBJECTS__/sdv.sec.util.files.DirectoryPolicy",
         "sdv.sec.util.files.FilePolicy": "/__WTRL_OBJECTS__/sdv.sec.util.files.FilePolicy",
         "sdv.sec.util.files.CheckedDirectory": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory",
-        "sdv.sec.util.sshsig.ExecutionPolicy": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy"
+        "sdv.sec.util.sshsig.ExecutionPolicy": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy",
+        "sdv.sec.util.sshkeys.PublicKeyInfo": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo"
     },
     "__WTRL_TOC_CALLABLES__": {
         "sdv.sec.util.nonce.NonceStore.__init__": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore.__init__",
@@ -76,7 +78,10 @@
         "sdv.sec.util.files.write_atomic": "/__WTRL_OBJECTS__/sdv.sec.util.files.write_atomic",
         "sdv.sec.util.sshsig.sign_data": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.sign_data",
         "sdv.sec.util.sshsig.sign_data_async": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.sign_data_async",
-        "sdv.sec.util.sshsig.verify_data": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.verify_data"
+        "sdv.sec.util.sshsig.verify_data": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.verify_data",
+        "sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256_bytes": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256_bytes",
+        "sdv.sec.util.sshkeys.PublicKeyInfo.is_security_key": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.is_security_key",
+        "sdv.sec.util.sshkeys.parse_public_key": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.parse_public_key"
     },
     "__WTRL_TOC_TYPES__": {},
     "__WTRL_TOC_VARIABLES__": {
@@ -89,7 +94,11 @@
         "sdv.sec.util.sshsig.ExecutionPolicy.ssh_keygen": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.ssh_keygen",
         "sdv.sec.util.sshsig.ExecutionPolicy.timeout_sec": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.timeout_sec",
         "sdv.sec.util.sshsig.ExecutionPolicy.allow_interaction": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.allow_interaction",
-        "sdv.sec.util.sshsig.ExecutionPolicy.terminal_only": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.terminal_only"
+        "sdv.sec.util.sshsig.ExecutionPolicy.terminal_only": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy.terminal_only",
+        "sdv.sec.util.sshkeys.PublicKeyInfo.key_type": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.key_type",
+        "sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256",
+        "sdv.sec.util.sshkeys.PublicKeyInfo.comment": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.comment",
+        "sdv.sec.util.sshkeys.PublicKeyInfo.rsa_bits": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.rsa_bits"
     },
     "__WTRL_TOC_CONSTANTS__": {},
     "__WTRL_OBJECTS__": {
@@ -1576,6 +1585,252 @@
                     ],
                     "SshSigError": [
                         "OpenSSH reported an operational or unrecognized failure or exceeded the output limit."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.sshkeys": {
+            "doc": {
+                "Preamble": {
+                    "profile": "module",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_classes",
+                        "Public_functions"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The public key API MUST describe the supplied OpenSSH public key record."
+                    ]
+                },
+                "Public_classes": [
+                    "PublicKeyInfo"
+                ],
+                "Public_functions": [
+                    "parse_public_key"
+                ]
+            }
+        },
+        "sdv.sec.util.sshkeys.PublicKeyInfo.key_type": {
+            "doc": {},
+            "doc_lines": [
+                "OpenSSH key type as it appears in the public key record."
+            ],
+            "doc_blocks": [
+                "OpenSSH key type as it appears in the public key record."
+            ],
+            "annotation": "str",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256": {
+            "doc": {},
+            "doc_lines": [
+                "OpenSSH fingerprint: SHA256: followed by the unpadded Base64 encoding of the",
+                "SHA-256 digest of the decoded public key blob."
+            ],
+            "doc_blocks": [
+                "OpenSSH fingerprint: SHA256: followed by the unpadded Base64 encoding of the",
+                "SHA-256 digest of the decoded public key blob."
+            ],
+            "annotation": "str",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.sshkeys.PublicKeyInfo.comment": {
+            "doc": {},
+            "doc_lines": [
+                "Optional trailing comment. An absent comment MUST be represented by |None|."
+            ],
+            "doc_blocks": [
+                "Optional trailing comment. An absent comment MUST be represented by |None|."
+            ],
+            "annotation": "str | None",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.sshkeys.PublicKeyInfo.rsa_bits": {
+            "doc": {},
+            "doc_lines": [
+                "Bit length of the RSA modulus. For other key types this field MUST be |None|."
+            ],
+            "doc_blocks": [
+                "Bit length of the RSA modulus. For other key types this field MUST be |None|."
+            ],
+            "annotation": "int | None",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.sshkeys.PublicKeyInfo": {
+            "signature": {
+                "text": "PublicKeyInfo.__init__(self, key_type: str, fingerprint_sha256: str, comment: str | None, rsa_bits: int | None) -> None",
+                "parameters": [
+                    {
+                        "name": "key_type",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str",
+                        "default": null
+                    },
+                    {
+                        "name": "fingerprint_sha256",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str",
+                        "default": null
+                    },
+                    {
+                        "name": "comment",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | None",
+                        "default": null
+                    },
+                    {
+                        "name": "rsa_bits",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int | None",
+                        "default": null
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "class",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_variables",
+                        "Public_methods"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The fields MUST describe a single public key."
+                    ],
+                    "constructor": [
+                        "Construction MUST store the supplied values as frozen fields."
+                    ]
+                },
+                "Public_variables": {
+                    "key_type": [
+                        "OpenSSH key type as it appears in the public key record."
+                    ],
+                    "fingerprint_sha256": [
+                        "OpenSSH fingerprint: SHA256: followed by the unpadded Base64 encoding of the",
+                        "SHA-256 digest of the decoded public key blob."
+                    ],
+                    "comment": [
+                        "Optional trailing comment. An absent comment MUST be represented by |None|."
+                    ],
+                    "rsa_bits": [
+                        "Bit length of the RSA modulus. For other key types this field MUST be |None|."
+                    ]
+                },
+                "Public_methods": [
+                    "fingerprint_sha256_bytes",
+                    "is_security_key"
+                ]
+            }
+        },
+        "sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256_bytes": {
+            "signature": {
+                "text": "PublicKeyInfo.fingerprint_sha256_bytes(self) -> bytes",
+                "parameters": [],
+                "returns": "bytes"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The result MUST contain the digest encoded by fingerprint_sha256."
+                    ]
+                },
+                "Parameters": {},
+                "Returns": [
+                    "The 32 raw SHA-256 digest bytes."
+                ],
+                "Raises": {
+                    "ValueError": [
+                        "The stored fingerprint has an invalid prefix, length or Base64 encoding."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.sshkeys.PublicKeyInfo.is_security_key": {
+            "signature": {
+                "text": "PublicKeyInfo.is_security_key(self) -> bool",
+                "parameters": [],
+                "returns": "bool"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The result MUST describe only the key format. Hardware presence is not checked."
+                    ]
+                },
+                "Parameters": {},
+                "Returns": [
+                    "|True| for an OpenSSH sk- key type and |False| otherwise."
+                ],
+                "Raises": {}
+            }
+        },
+        "sdv.sec.util.sshkeys.parse_public_key": {
+            "signature": {
+                "text": "parse_public_key(data: str | bytes) -> sdv.sec.util.sshkeys.PublicKeyInfo",
+                "parameters": [
+                    {
+                        "name": "data",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str | bytes",
+                        "default": null
+                    }
+                ],
+                "returns": "PublicKeyInfo"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The parser MUST accept one plain OpenSSH public key record with an optional comment and an optional final LF or CRLF.",
+                        "Supported types MUST include ssh-rsa, ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384, ecdsa-sha2-nistp521, sk-ssh-ed25519@openssh.com and sk-ecdsa-sha2-nistp256@openssh.com.",
+                        "The declared type MUST match the type in the decoded blob. The parser MUST check the blob structure for that type and consume the entire blob.",
+                        "RSA minimum size policy MUST be left to the caller."
+                    ]
+                },
+                "Parameters": {
+                    "data": [
+                        "Public key record as text or UTF-8 bytes: key type, Base64 blob and optional comment."
+                    ]
+                },
+                "Returns": [
+                    "The parser returns PublicKeyInfo for the supplied record."
+                ],
+                "Raises": {
+                    "sdv.sec.util.exceptions.PublicKeyFormatError": [
+                        "The parser raises this for malformed or unsupported records, including",
+                        "invalid UTF-8 or Base64, inconsistent key types, multiple records, certificates",
+                        "and authorized_keys options."
                     ]
                 }
             }
