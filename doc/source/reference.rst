@@ -197,6 +197,11 @@ SSH public keys
 
 .. wtrl_autodoc_class:: sdv.sec.util.sshkeys.PublicKeyInfo
 
+``PublicKeyInfo.fingerprint_sha256_bytes``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256_bytes
+
 ``PublicKeyInfo.is_security_key``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
