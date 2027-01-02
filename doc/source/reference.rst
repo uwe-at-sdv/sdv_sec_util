@@ -226,3 +226,52 @@ SSH public keys
 * :ref:`section_inspect_public_key`
 * :ref:`section_classify_security_key`
 
+Signed frames
+=============
+
+.. wtrl_autodoc_module:: sdv.sec.util.signed_frame
+
+.. wtrl_autodoc_class:: sdv.sec.util.signed_frame.BinaryHeader
+
+``BinaryHeader.version_triple``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.signed_frame.BinaryHeader.version_triple
+
+``BinaryHeader.for_signing``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.signed_frame.BinaryHeader.for_signing
+
+``BinaryHeader.to_bytes``
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.signed_frame.BinaryHeader.to_bytes
+
+``BinaryHeader.from_bytes``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_method:: sdv.sec.util.signed_frame.BinaryHeader.from_bytes
+
+``signed_frame.signing_bytes``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_function:: sdv.sec.util.signed_frame.signing_bytes
+
+``signed_frame.build_frame``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_function:: sdv.sec.util.signed_frame.build_frame
+
+``signed_frame.parse_frame``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_function:: sdv.sec.util.signed_frame.parse_frame
+
+``signed_frame.max_frame_size``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. wtrl_autodoc_function:: sdv.sec.util.signed_frame.max_frame_size
+
+.. wtrl_autodoc_class:: sdv.sec.util.signed_frame.FrameFormatError
+

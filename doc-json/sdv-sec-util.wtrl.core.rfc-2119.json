@@ -1,12 +1,12 @@
 {
     "$schema": "https://sci-d-vis.com/schema/wtrl-json-0.3.0.schema.json",
-    "$id": "urn:waterlint:wtrl-json:0.26.1:core:rfc-2119:48ff5aff35a536f909fd06f9b86bdc7d8625cf26630453dc20335c1f34fd37b7",
+    "$id": "urn:waterlint:wtrl-json:0.26.1:core:rfc-2119:91b22bd9c2cb62621a655d4a238ab419c1a1049c1940bff848597c5a7d45cca7",
     "__WTRL_VERSION__": {
         "waterloo": "0.26.1",
         "schema": "0.3.0"
     },
     "__WTRL_META__": {
-        "generated_at": "2026-12-31T09:43:51+01:00",
+        "generated_at": "2027-01-02T12:46:46+01:00",
         "generator": "waterlint",
         "scope": "core",
         "flavour": "rfc-2119"
@@ -52,7 +52,9 @@
         "sdv.sec.util.nonce": "/__WTRL_OBJECTS__/sdv.sec.util.nonce",
         "sdv.sec.util.files": "/__WTRL_OBJECTS__/sdv.sec.util.files",
         "sdv.sec.util.sshsig": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig",
-        "sdv.sec.util.sshkeys": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys"
+        "sdv.sec.util.sshkeys": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys",
+        "sdv.sec.util.signed_frame": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame",
+        "sdv.sec.util.signed_frame.exceptions": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.exceptions"
     },
     "__WTRL_TOC_CLASSES__": {
         "sdv.sec.util.nonce.NonceStore": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore",
@@ -60,7 +62,9 @@
         "sdv.sec.util.files.FilePolicy": "/__WTRL_OBJECTS__/sdv.sec.util.files.FilePolicy",
         "sdv.sec.util.files.CheckedDirectory": "/__WTRL_OBJECTS__/sdv.sec.util.files.CheckedDirectory",
         "sdv.sec.util.sshsig.ExecutionPolicy": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.ExecutionPolicy",
-        "sdv.sec.util.sshkeys.PublicKeyInfo": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo"
+        "sdv.sec.util.sshkeys.PublicKeyInfo": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo",
+        "sdv.sec.util.signed_frame.exceptions.FrameFormatError": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.exceptions.FrameFormatError",
+        "sdv.sec.util.signed_frame.BinaryHeader": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader"
     },
     "__WTRL_TOC_CALLABLES__": {
         "sdv.sec.util.nonce.NonceStore.__init__": "/__WTRL_OBJECTS__/sdv.sec.util.nonce.NonceStore.__init__",
@@ -81,7 +85,15 @@
         "sdv.sec.util.sshsig.verify_data": "/__WTRL_OBJECTS__/sdv.sec.util.sshsig.verify_data",
         "sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256_bytes": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256_bytes",
         "sdv.sec.util.sshkeys.PublicKeyInfo.is_security_key": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.is_security_key",
-        "sdv.sec.util.sshkeys.parse_public_key": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.parse_public_key"
+        "sdv.sec.util.sshkeys.parse_public_key": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.parse_public_key",
+        "sdv.sec.util.signed_frame.BinaryHeader.version_triple": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.version_triple",
+        "sdv.sec.util.signed_frame.BinaryHeader.for_signing": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.for_signing",
+        "sdv.sec.util.signed_frame.BinaryHeader.to_bytes": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.to_bytes",
+        "sdv.sec.util.signed_frame.BinaryHeader.from_bytes": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.from_bytes",
+        "sdv.sec.util.signed_frame.signing_bytes": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.signing_bytes",
+        "sdv.sec.util.signed_frame.build_frame": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.build_frame",
+        "sdv.sec.util.signed_frame.parse_frame": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.parse_frame",
+        "sdv.sec.util.signed_frame.max_frame_size": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.max_frame_size"
     },
     "__WTRL_TOC_TYPES__": {},
     "__WTRL_TOC_VARIABLES__": {
@@ -98,7 +110,17 @@
         "sdv.sec.util.sshkeys.PublicKeyInfo.key_type": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.key_type",
         "sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.fingerprint_sha256",
         "sdv.sec.util.sshkeys.PublicKeyInfo.comment": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.comment",
-        "sdv.sec.util.sshkeys.PublicKeyInfo.rsa_bits": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.rsa_bits"
+        "sdv.sec.util.sshkeys.PublicKeyInfo.rsa_bits": "/__WTRL_OBJECTS__/sdv.sec.util.sshkeys.PublicKeyInfo.rsa_bits",
+        "sdv.sec.util.signed_frame.HEADER_FORMAT": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.HEADER_FORMAT",
+        "sdv.sec.util.signed_frame.HEADER_SIZE": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.HEADER_SIZE",
+        "sdv.sec.util.signed_frame.MAGIC_SIZE": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.MAGIC_SIZE",
+        "sdv.sec.util.signed_frame.NONCE_SIZE": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.NONCE_SIZE",
+        "sdv.sec.util.signed_frame.BinaryHeader.magic": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.magic",
+        "sdv.sec.util.signed_frame.BinaryHeader.version": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.version",
+        "sdv.sec.util.signed_frame.BinaryHeader.payload_length": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.payload_length",
+        "sdv.sec.util.signed_frame.BinaryHeader.timestamp": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.timestamp",
+        "sdv.sec.util.signed_frame.BinaryHeader.nonce": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.nonce",
+        "sdv.sec.util.signed_frame.BinaryHeader.signature_length": "/__WTRL_OBJECTS__/sdv.sec.util.signed_frame.BinaryHeader.signature_length"
     },
     "__WTRL_TOC_CONSTANTS__": {},
     "__WTRL_OBJECTS__": {
@@ -1831,6 +1853,635 @@
                         "The parser raises this for malformed or unsupported records, including",
                         "invalid UTF-8 or Base64, inconsistent key types, multiple records, certificates",
                         "and authorized_keys options."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.signed_frame.HEADER_FORMAT": {
+            "doc": {},
+            "doc_lines": [
+                "The struct format used for every header. Its little-endian fields MUST remain",
+                "``<8sIIQ16sI``."
+            ],
+            "doc_blocks": [
+                "The struct format used for every header. Its little-endian fields MUST remain",
+                "``<8sIIQ16sI``."
+            ],
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.HEADER_SIZE": {
+            "doc": {},
+            "doc_lines": [
+                "The fixed header size in bytes. Its value MUST be 44."
+            ],
+            "doc_blocks": [
+                "The fixed header size in bytes. Its value MUST be 44."
+            ],
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.MAGIC_SIZE": {
+            "doc": {},
+            "doc_lines": [
+                "The fixed magic field size in bytes. Its value MUST be 8."
+            ],
+            "doc_blocks": [
+                "The fixed magic field size in bytes. Its value MUST be 8."
+            ],
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.NONCE_SIZE": {
+            "doc": {},
+            "doc_lines": [
+                "The fixed nonce size in bytes. Its value MUST be 16."
+            ],
+            "doc_blocks": [
+                "The fixed nonce size in bytes. Its value MUST be 16."
+            ],
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame": {
+            "doc": {
+                "Preamble": {
+                    "profile": "module",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_classes",
+                        "Public_functions",
+                        "Public_variables"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The module MUST encode and decode only the fixed binary frame format. It MUST NOT interpret payloads, select keys, verify signatures, enforce application limits, or decide whether a signature is required. Integer fields MUST use the specified little-endian wire encoding.",
+                        "Magic values MUST contain exactly eight ASCII letters, digits, or underscores."
+                    ]
+                },
+                "Public_classes": [
+                    "BinaryHeader",
+                    "FrameFormatError"
+                ],
+                "Public_functions": [
+                    "signing_bytes",
+                    "build_frame",
+                    "parse_frame",
+                    "max_frame_size"
+                ],
+                "Public_variables": {
+                    "HEADER_FORMAT": [
+                        "The struct format used for every header. Its little-endian fields MUST remain",
+                        "``<8sIIQ16sI``."
+                    ],
+                    "HEADER_SIZE": [
+                        "The fixed header size in bytes. Its value MUST be 44."
+                    ],
+                    "MAGIC_SIZE": [
+                        "The fixed magic field size in bytes. Its value MUST be 8."
+                    ],
+                    "NONCE_SIZE": [
+                        "The fixed nonce size in bytes. Its value MUST be 16."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.signed_frame.exceptions.FrameFormatError": {
+            "signature": {
+                "text": "ValueError.__init__(self, /, *args, **kwargs)",
+                "parameters": [
+                    {
+                        "name": "args",
+                        "kind": "VAR_POSITIONAL",
+                        "annotation": null,
+                        "default": null
+                    },
+                    {
+                        "name": "kwargs",
+                        "kind": "VAR_KEYWORD",
+                        "annotation": null,
+                        "default": null
+                    }
+                ],
+                "returns": null
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "class",
+                    "normative_sections": [
+                        "Contract"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The exception MUST identify malformed signed-frame fields or bytes. It MUST NOT",
+                        "identify application policy failures such as unsupported protocol versions or required",
+                        "signatures."
+                    ],
+                    "constructor": [
+                        "Construction MUST accept an explanatory error message, as defined by ValueError."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.signed_frame.exceptions": {
+            "doc": {}
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.magic": {
+            "doc": {},
+            "doc_lines": [
+                "Exactly eight ASCII letters, digits or underscores identifying the protocol message."
+            ],
+            "doc_blocks": [
+                "Exactly eight ASCII letters, digits or underscores identifying the protocol message."
+            ],
+            "annotation": "str",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.version": {
+            "doc": {},
+            "doc_lines": [
+                "A uint32. Bits 31\u201324 are major, bits 23\u201316 are minor, and bits 15\u20130 are patch."
+            ],
+            "doc_blocks": [
+                "A uint32. Bits 31\u201324 are major, bits 23\u201316 are minor, and bits 15\u20130 are patch."
+            ],
+            "annotation": "int",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.payload_length": {
+            "doc": {},
+            "doc_lines": [
+                "The payload length in bytes, in the range 0 through 2**32-1."
+            ],
+            "doc_blocks": [
+                "The payload length in bytes, in the range 0 through 2**32-1."
+            ],
+            "annotation": "int",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.timestamp": {
+            "doc": {},
+            "doc_lines": [
+                "The Unix timestamp in seconds, in the range 0 through 2**64-1."
+            ],
+            "doc_blocks": [
+                "The Unix timestamp in seconds, in the range 0 through 2**64-1."
+            ],
+            "annotation": "int",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.nonce": {
+            "doc": {},
+            "doc_lines": [
+                "Exactly 16 nonce bytes."
+            ],
+            "doc_blocks": [
+                "Exactly 16 nonce bytes."
+            ],
+            "annotation": "bytes",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.signature_length": {
+            "doc": {},
+            "doc_lines": [
+                "The signature length in bytes, in the range 0 through 2**32-1. Zero represents an",
+                "empty signature; the caller decides whether that is permitted by its protocol."
+            ],
+            "doc_blocks": [
+                "The signature length in bytes, in the range 0 through 2**32-1. Zero represents an",
+                "empty signature; the caller decides whether that is permitted by its protocol."
+            ],
+            "annotation": "int",
+            "doc_lines_kind": "variable"
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader": {
+            "signature": {
+                "text": "BinaryHeader.__init__(self, magic: 'str', version: 'int', payload_length: 'int', timestamp: 'int', nonce: 'bytes', signature_length: 'int') -> None",
+                "parameters": [
+                    {
+                        "name": "magic",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "str",
+                        "default": null
+                    },
+                    {
+                        "name": "version",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    },
+                    {
+                        "name": "payload_length",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    },
+                    {
+                        "name": "timestamp",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    },
+                    {
+                        "name": "nonce",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    },
+                    {
+                        "name": "signature_length",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    }
+                ],
+                "returns": "None"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "class",
+                    "normative_sections": [
+                        "Contract",
+                        "Public_variables",
+                        "Public_methods"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The header MUST represent exactly one 44-byte frame header.",
+                        "Version MUST be a |type|`uint32` whose major, minor and patch fields occupy 8, 8 and 16 high-to-low bits.",
+                        "The class MUST NOT impose application version or size policy."
+                    ],
+                    "constructor": [
+                        "Construction MUST reject a magic other than eight ASCII letters, digits or",
+                        "underscores, integer values outside their wire widths, and a nonce other than 16 bytes."
+                    ]
+                },
+                "Public_variables": {
+                    "magic": [
+                        "Exactly eight ASCII letters, digits or underscores identifying the protocol message."
+                    ],
+                    "version": [
+                        "A uint32. Bits 31\u201324 are major, bits 23\u201316 are minor, and bits 15\u20130 are patch."
+                    ],
+                    "payload_length": [
+                        "The payload length in bytes, in the range 0 through 2**32-1."
+                    ],
+                    "timestamp": [
+                        "The Unix timestamp in seconds, in the range 0 through 2**64-1."
+                    ],
+                    "nonce": [
+                        "Exactly 16 nonce bytes."
+                    ],
+                    "signature_length": [
+                        "The signature length in bytes, in the range 0 through 2**32-1. Zero represents an",
+                        "empty signature; the caller decides whether that is permitted by its protocol."
+                    ]
+                },
+                "Public_methods": [
+                    "version_triple",
+                    "for_signing",
+                    "to_bytes",
+                    "from_bytes"
+                ]
+            }
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.version_triple": {
+            "signature": {
+                "text": "BinaryHeader.version_triple(self) -> 'tuple[int, int, int]'",
+                "parameters": [],
+                "returns": "tuple[int, int, int]"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The method MUST return the version fields in major, minor, patch order."
+                    ]
+                },
+                "Parameters": {},
+                "Returns": [
+                    "A tuple containing major (8 bits), minor (8 bits), and patch (16 bits)."
+                ],
+                "Raises": {}
+            }
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.for_signing": {
+            "signature": {
+                "text": "BinaryHeader.for_signing(self) -> 'BinaryHeader'",
+                "parameters": [],
+                "returns": "BinaryHeader"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The returned header MUST retain every field except signature_length, which MUST be zero."
+                    ]
+                },
+                "Parameters": {},
+                "Returns": [
+                    "A frozen header suitable for constructing the signature input."
+                ],
+                "Raises": {}
+            }
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.to_bytes": {
+            "signature": {
+                "text": "BinaryHeader.to_bytes(self) -> 'bytes'",
+                "parameters": [],
+                "returns": "bytes"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The method MUST serialize fields using |lit|`<8sIIQ16sI` and MUST return exactly 44 bytes."
+                    ]
+                },
+                "Parameters": {},
+                "Returns": [
+                    "The little-endian wire representation of this header."
+                ],
+                "Raises": {}
+            }
+        },
+        "sdv.sec.util.signed_frame.BinaryHeader.from_bytes": {
+            "signature": {
+                "text": "BinaryHeader.from_bytes(cls, raw: 'bytes') -> 'BinaryHeader'",
+                "parameters": [
+                    {
+                        "name": "raw",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    }
+                ],
+                "returns": "BinaryHeader"
+            },
+            "traits": [
+                "classmethod"
+            ],
+            "decorators": [
+                "@classmethod"
+            ],
+            "doc": {
+                "Preamble": {
+                    "profile": "method",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The method MUST parse exactly one 44-byte header and MUST NOT read from a transport stream."
+                    ]
+                },
+                "Parameters": {
+                    "raw": [
+                        "Exactly 44 bytes in the specified wire format."
+                    ]
+                },
+                "Returns": [
+                    "The parsed and validated header."
+                ],
+                "Raises": {
+                    "FrameFormatError": [
+                        "The input is not exactly 44 bytes or contains an invalid magic or field value."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.signed_frame.signing_bytes": {
+            "signature": {
+                "text": "signing_bytes(header: 'BinaryHeader', payload: 'bytes') -> 'bytes'",
+                "parameters": [
+                    {
+                        "name": "header",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "BinaryHeader",
+                        "default": null
+                    },
+                    {
+                        "name": "payload",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    }
+                ],
+                "returns": "bytes"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The signature input MUST be the serialized header with signature_length set to zero, followed by the exact payload bytes."
+                    ]
+                },
+                "Parameters": {
+                    "header": [
+                        "Header whose payload_length MUST equal the number of payload bytes."
+                    ],
+                    "payload": [
+                        "Opaque payload bytes."
+                    ]
+                },
+                "Returns": [
+                    "The bytes that the sender signs and the receiver verifies."
+                ],
+                "Raises": {
+                    "FrameFormatError": [
+                        "The header or payload type is invalid or the payload length does not match."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.signed_frame.build_frame": {
+            "signature": {
+                "text": "build_frame(header: 'BinaryHeader', payload: 'bytes', signature: 'bytes') -> 'bytes'",
+                "parameters": [
+                    {
+                        "name": "header",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "BinaryHeader",
+                        "default": null
+                    },
+                    {
+                        "name": "payload",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    },
+                    {
+                        "name": "signature",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    }
+                ],
+                "returns": "bytes"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The function MUST concatenate the header, payload and signature without changing any bytes."
+                    ]
+                },
+                "Parameters": {
+                    "header": [
+                        "Header whose |var|`payload_length` and |var|`signature_length` MUST match the supplied byte strings."
+                    ],
+                    "payload": [
+                        "Opaque payload bytes."
+                    ],
+                    "signature": [
+                        "Signature bytes. An empty value is permitted by the framing layer."
+                    ]
+                },
+                "Returns": [
+                    "The complete wire frame."
+                ],
+                "Raises": {
+                    "FrameFormatError": [
+                        "A type or declared length does not match the supplied data."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.signed_frame.parse_frame": {
+            "signature": {
+                "text": "parse_frame(datagram: 'bytes') -> 'tuple[BinaryHeader, bytes, bytes]'",
+                "parameters": [
+                    {
+                        "name": "datagram",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "bytes",
+                        "default": null
+                    }
+                ],
+                "returns": "tuple[BinaryHeader, bytes, bytes]"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The function MUST parse one complete frame and MUST reject truncated or trailing",
+                        "bytes. It MUST NOT enforce application-specific payload or signature limits."
+                    ]
+                },
+                "Parameters": {
+                    "datagram": [
+                        "The complete frame bytes."
+                    ]
+                },
+                "Returns": [
+                    "The parsed header, payload bytes and signature bytes, in that order."
+                ],
+                "Raises": {
+                    "FrameFormatError": [
+                        "The frame is shorter than its header or its total length does not match its declarations."
+                    ]
+                }
+            }
+        },
+        "sdv.sec.util.signed_frame.max_frame_size": {
+            "signature": {
+                "text": "max_frame_size(payload_limit: 'int', signature_limit: 'int') -> 'int'",
+                "parameters": [
+                    {
+                        "name": "payload_limit",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    },
+                    {
+                        "name": "signature_limit",
+                        "kind": "POSITIONAL_OR_KEYWORD",
+                        "annotation": "int",
+                        "default": null
+                    }
+                ],
+                "returns": "int"
+            },
+            "doc": {
+                "Preamble": {
+                    "profile": "function",
+                    "normative_sections": [
+                        "Contract",
+                        "Parameters",
+                        "Returns",
+                        "Raises"
+                    ]
+                },
+                "Contract": {
+                    "general": [
+                        "The function MUST return |var|`HEADER_SIZE` plus both supplied byte limits. It MUST NOT apply either limit to a frame."
+                    ]
+                },
+                "Parameters": {
+                    "payload_limit": [
+                        "Maximum payload length, as a uint32."
+                    ],
+                    "signature_limit": [
+                        "Maximum signature length, as a uint32."
+                    ]
+                },
+                "Returns": [
+                    "The maximum total frame size in bytes."
+                ],
+                "Raises": {
+                    "FrameFormatError": [
+                        "Either limit is not an integer in the uint32 range."
                     ]
                 }
             }
