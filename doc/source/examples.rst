@@ -121,3 +121,17 @@ for signing.
 
 .. literalinclude:: examples/classify_security_key.py
    :language: python
+
+.. _section_frame_a_signed_message:
+
+Build and parse a signed frame
+==============================
+
+Run ``python signed_frame.py`` from the examples directory. It constructs the
+signature input, builds a complete frame after a stand-in signature is
+available, parses its header and contents, and rejects a frame with trailing
+bytes. The ``demo-signature`` value is only placeholder data: this example
+demonstrates framing, not cryptographic signing or signature verification.
+
+.. literalinclude:: examples/signed_frame.py
+   :language: python

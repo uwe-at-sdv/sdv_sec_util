@@ -233,45 +233,85 @@ Signed frames
 
 .. wtrl_autodoc_class:: sdv.sec.util.signed_frame.BinaryHeader
 
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
+
 ``BinaryHeader.version_triple``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_method:: sdv.sec.util.signed_frame.BinaryHeader.version_triple
+
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
 
 ``BinaryHeader.for_signing``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_method:: sdv.sec.util.signed_frame.BinaryHeader.for_signing
 
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
+
 ``BinaryHeader.to_bytes``
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_method:: sdv.sec.util.signed_frame.BinaryHeader.to_bytes
+
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
 
 ``BinaryHeader.from_bytes``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_method:: sdv.sec.util.signed_frame.BinaryHeader.from_bytes
 
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
+
 ``signed_frame.signing_bytes``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_function:: sdv.sec.util.signed_frame.signing_bytes
+
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
 
 ``signed_frame.build_frame``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_function:: sdv.sec.util.signed_frame.build_frame
 
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
+
 ``signed_frame.parse_frame``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_function:: sdv.sec.util.signed_frame.parse_frame
+
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
 
 ``signed_frame.max_frame_size``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. wtrl_autodoc_function:: sdv.sec.util.signed_frame.max_frame_size
 
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
+
 .. wtrl_autodoc_class:: sdv.sec.util.signed_frame.FrameFormatError
+
+.. rubric:: Examples
+
+* :ref:`section_frame_a_signed_message`
 

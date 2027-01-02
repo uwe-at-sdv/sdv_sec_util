@@ -1,6 +1,6 @@
 {
     "$schema": "https://sci-d-vis.com/schema/wtrl-json-0.3.0.schema.json",
-    "$id": "urn:waterlint:wtrl-json:0.26.1:core:rfc-2119:3949695bbcfeda7c89c6f349d2908f4a28acfea54c8b476112cfa0cb36c1f866",
+    "$id": "urn:waterlint:wtrl-json:0.26.1:core:rfc-2119:b6645c70a77c972f09d9e0c44a0fc3c01aeec27731b585abb8517feacb90f757",
     "__WTRL_VERSION__": {
         "waterloo": "0.26.1",
         "schema": "0.3.0"
@@ -2050,7 +2050,10 @@
                         "Construction MUST accept an explanatory error message, as defined by ValueError."
                     ]
                 }
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.exceptions": {
             "doc": {}
@@ -2213,7 +2216,10 @@
                     "to_bytes",
                     "from_bytes"
                 ]
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.BinaryHeader.version_triple": {
             "signature": {
@@ -2241,7 +2247,10 @@
                     "A tuple containing major (8 bits), minor (8 bits), and patch (16 bits)."
                 ],
                 "Raises": {}
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.BinaryHeader.for_signing": {
             "signature": {
@@ -2269,7 +2278,10 @@
                     "A frozen header suitable for constructing the signature input."
                 ],
                 "Raises": {}
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.BinaryHeader.to_bytes": {
             "signature": {
@@ -2297,7 +2309,10 @@
                     "The little-endian wire representation of this header."
                 ],
                 "Raises": {}
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.BinaryHeader.from_bytes": {
             "signature": {
@@ -2346,7 +2361,10 @@
                         "The input is not exactly 44 bytes or contains an invalid magic or field value."
                     ]
                 }
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.signing_bytes": {
             "signature": {
@@ -2398,7 +2416,10 @@
                         "The header or payload type is invalid or the payload length does not match."
                     ]
                 }
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.build_frame": {
             "signature": {
@@ -2459,7 +2480,10 @@
                         "A type or declared length does not match the supplied data."
                     ]
                 }
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.parse_frame": {
             "signature": {
@@ -2503,7 +2527,10 @@
                         "The frame is shorter than its header or its total length does not match its declarations."
                     ]
                 }
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         },
         "sdv.sec.util.signed_frame.max_frame_size": {
             "signature": {
@@ -2555,7 +2582,10 @@
                         "Either limit is not an integer in the uint32 range."
                     ]
                 }
-            }
+            },
+            "examples": [
+                "/__WTRL_EXAMPLES__/sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db"
+            ]
         }
     },
     "__WTRL_EXAMPLES__": {
@@ -2642,6 +2672,23 @@
             "referenced_by": [
                 "sdv.sec.util.sshkeys.PublicKeyInfo",
                 "sdv.sec.util.sshkeys.parse_public_key"
+            ]
+        },
+        "sha256_39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db": {
+            "lang": "python",
+            "hash": "39a5d48edc6e9c63a911861a487d9fb0736df343d87a2990c2139a417f9500db",
+            "code": "import time\nfrom dataclasses import replace\n\nfrom sdv.sec.util.signed_frame import (\n\tHEADER_SIZE,\n\tBinaryHeader,\n\tFrameFormatError,\n\tbuild_frame,\n\tmax_frame_size,\n\tparse_frame,\n\tsigning_bytes,\n)\n\npayload = b'{\"operation\":\"demo\"}'\nheader = BinaryHeader(\n\tmagic=\"DEMO_REQ\",\n\tversion=0x01020304,\n\tpayload_length=len(payload),\n\ttimestamp=int(time.time()),\n\tnonce=bytes(range(16)),\n\tsignature_length=0,\n)\n\n# A real caller signs these bytes with its selected signing mechanism.\ndata_to_sign = signing_bytes(header, payload)\nsignature = b\"demo-signature\"\nwire_header = replace(header, signature_length=len(signature))\nframe = build_frame(wire_header, payload, signature)\n\nheader_from_wire = BinaryHeader.from_bytes(frame[:HEADER_SIZE])\nparsed_header, parsed_payload, parsed_signature = parse_frame(frame)\nassert header_from_wire == parsed_header\nassert parsed_payload == payload\nassert parsed_signature == signature\n\nprint(\"Version:\", parsed_header.version_triple())\nprint(\"Signature input bytes:\", len(data_to_sign))\nprint(\"Frame bytes:\", len(frame))\nprint(\"Maximum configured frame size:\", max_frame_size(1024, 256))\n\ntry:\n\tparse_frame(frame + b\"x\")\nexcept FrameFormatError as exc:\n\tprint(\"Rejected malformed frame:\", exc)\n",
+            "referenced_by": [
+                "sdv.sec.util.signed_frame.BinaryHeader",
+                "sdv.sec.util.signed_frame.BinaryHeader.for_signing",
+                "sdv.sec.util.signed_frame.BinaryHeader.from_bytes",
+                "sdv.sec.util.signed_frame.BinaryHeader.to_bytes",
+                "sdv.sec.util.signed_frame.BinaryHeader.version_triple",
+                "sdv.sec.util.signed_frame.build_frame",
+                "sdv.sec.util.signed_frame.exceptions.FrameFormatError",
+                "sdv.sec.util.signed_frame.max_frame_size",
+                "sdv.sec.util.signed_frame.parse_frame",
+                "sdv.sec.util.signed_frame.signing_bytes"
             ]
         }
     }

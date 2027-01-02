@@ -262,7 +262,7 @@ def parse_frame(datagram: bytes) -> tuple[BinaryHeader, bytes, bytes]:
 			Contract, Parameters, Returns, Raises
 	Contract:
 		general:
-			The function |must| parse one complete frame and |must| reject truncated or trailing
+			The function |must| parse one complete frame and |must| reject truncated or trailing \
 			bytes. It |must_not| enforce application-specific payload or signature limits.
 	Parameters:
 		datagram:

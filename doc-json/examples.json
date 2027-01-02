@@ -77,6 +77,36 @@
         "sdv.sec.util.sshkeys.parse_public_key": [
             "doc/source/examples/inspect_public_key.py",
             "doc/source/examples/classify_security_key.py"
+        ],
+        "sdv.sec.util.signed_frame.BinaryHeader": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.BinaryHeader.version_triple": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.BinaryHeader.for_signing": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.BinaryHeader.to_bytes": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.BinaryHeader.from_bytes": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.signing_bytes": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.build_frame": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.parse_frame": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.max_frame_size": [
+            "doc/source/examples/signed_frame.py"
+        ],
+        "sdv.sec.util.signed_frame.exceptions.FrameFormatError": [
+            "doc/source/examples/signed_frame.py"
         ]
     }
 }
